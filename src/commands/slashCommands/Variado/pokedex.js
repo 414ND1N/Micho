@@ -1,3 +1,4 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder, EmbedBuilder} = require('discord.js')
 // const { ActionRowBuilder, ButtonBuilder, ButtonStyle} = require('discord.js');
 const buttonPagination = require('@/utils/button_pagination')
@@ -8,15 +9,21 @@ module.exports = {
     cooldown: 10,
     CMD: new SlashCommandBuilder()
         .setName("pokedex")
-        .setDescription("Mostrar información de la pokedéx de tu pokemón preferido")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "pokedex"
+        })
+        .setDescription("Show information from your favorite pokemon")
         .setDescriptionLocalizations({
-            "en-US": "Show information from your favorite pokemon"
+            [Locale.SpanishES]: "Mostrar información de la pokedéx de tu pokemón preferido"
         })
         .addNumberOption(option =>
             option.setName("id")
-                .setDescription('Pokemón que deseas buscar 🔍')
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "id"
+                })
+                .setDescription('Pokemon you want to search 🔍')
                 .setDescriptionLocalizations({
-                    "en-US": 'Pokemon you want to search 🔍'
+                    [Locale.SpanishES]: 'Pokemón que deseas buscar 🔍'
                 })
                 .setRequired(true)
                 .setMinValue(1)

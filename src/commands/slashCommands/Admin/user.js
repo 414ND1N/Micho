@@ -1,22 +1,35 @@
+const { Locale } = require('discord.js')
 const { ChatInputCommandInteraction,SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require("discord.js");
 
 module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("user")
-        .setNameLocalizations({ "en-US": "user" })
-        .setDescription("Maneja la información de un usuario.")
-        .setDescriptionLocalizations({ "en-US": "Manages the information of a user." })
+        .setNameLocalizations({
+            [Locale.SpanishES]: "usuario"
+        })
+        .setDescription("Manages the information of a user.")
+        .setDescriptionLocalizations({
+            [Locale.SpanishES]: "Maneja la información de un usuario."
+        })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand((subcommand) =>
             subcommand.setName("info")
-                .setNameLocalizations({ "en-US": "info" })
-                .setDescription("Te muestra las estadísticas de un usuario.")
-                .setDescriptionLocalizations({ "en-US": "Shows you the statistics of a user." })
+            .setNameLocalizations({
+                [Locale.SpanishES]: "info"
+            })
+                .setDescription("Shows you the statistics of a user.")
+                .setDescriptionLocalizations({
+                    [Locale.SpanishES]: "Te muestra las estadísticas de un usuario."
+                })
                 .addUserOption((option) =>
-                    option.setName(`usuario`)
-                        .setNameLocalizations({ "en-US": "user" })
-                        .setDescription(`Elige al usuario para ver sus estadísticas.`)
-                        .setDescriptionLocalizations({ "en-US": `Choose the user to see their statistics.` })
+                    option.setName("user")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: `usuario`
+                    })
+                        .setDescription(`Choose the user to see their statistics.`)
+                        .setDescriptionLocalizations({
+                            [Locale.SpanishES]: `Elige al usuario para ver sus estadísticas.`
+                        })
                 )
         ),
     /**
@@ -26,7 +39,7 @@ module.exports = {
     async execute(interaction) {
 
         //const { client } = interaction
-        const user = interaction.options.getUser(`usuario`) || interaction.user
+        const user = interaction.options.getUser(`user`) || interaction.user
         const member = interaction.guild.members.cache.get(user.id)
 
         const embed = new EmbedBuilder()

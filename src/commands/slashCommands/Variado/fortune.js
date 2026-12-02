@@ -1,16 +1,17 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js')
 const { FORTUNE_OPTIONS } = require('@/config')
 const { FORTUNE_COOKIE } = require('@/images')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("fortuna")
+        .setName("fortune")
         .setNameLocalizations({
-            "en-US": "fortune"
+            [Locale.SpanishES]: "fortuna"
         })
-        .setDescription("Mensaje de la galleta de la fortuna")
+        .setDescription("Fortune cookie message")
         .setDescriptionLocalizations({
-            "en-US": "Fortune cookie message"
+            [Locale.SpanishES]: "Mensaje de la galleta de la fortuna"
         }),
     async execute(interaction) {
         

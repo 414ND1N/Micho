@@ -1,12 +1,16 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder, EmbedBuilder} = require('discord.js')
 const axios = require('axios')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("dogo")
-        .setDescription("Foto aleatoria de un perro")
+        .setName("dog")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "dogo"
+        })
+        .setDescription("Random dog photo")
         .setDescriptionLocalizations({
-            "en-US": "Random dog photo"
+            [Locale.SpanishES]: "Foto aleatoria de un perro"
         }),
 
     async execute(interaction){

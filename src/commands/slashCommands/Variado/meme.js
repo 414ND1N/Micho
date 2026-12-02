@@ -1,30 +1,34 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js')
 const { COLOR, COLOR_ERROR } = require('@/config')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("meme")
-        .setDescription("Genera tu propio meme con plantillas")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "meme"
+        })
+        .setDescription("Generate your own meme with templates")
         .setDescriptionLocalizations({
-            "en-US": "Generate your own meme with templates"
+            [Locale.SpanishES]: "Genera tu propio meme con plantillas"
         })
         .addSubcommand(subcommand =>
-            subcommand.setName('predefinido')
-                .setNameLocalizations({
-                    "en-US": "predefined"
-                })
-                .setDescription('Crea un meme con una plantilla')
+            subcommand.setName("predefined")
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'predefinido'
+            })
+                .setDescription("Create a meme with a template")
                 .setDescriptionLocalizations({
-                    "en-US": "Create a meme with a template"
+                    [Locale.SpanishES]: 'Crea un meme con una plantilla'
                 })
                 .addStringOption(option =>
-                    option.setName('plantilla')
-                        .setNameLocalizations({
-                            "en-US": "template"
-                        })
-                        .setDescription('Tipo de plantilla que se usara')
+                    option.setName("template")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'plantilla'
+                    })
+                        .setDescription("Type of template to use")
                         .setDescriptionLocalizations({
-                            "en-US": "Type of template to use"
+                            [Locale.SpanishES]: 'Tipo de plantilla que se usara'
                         })
                         .setRequired(true)
                         .addChoices(
@@ -55,42 +59,45 @@ module.exports = {
                         )
                 )
                 .addStringOption(option =>
-                    option.setName('textos')
-                        .setNameLocalizations({
-                            "en-US": "texts"
-                        })
-                        .setDescription('Texto que se pondra en la plantilla del meme separado por punto y coma (;)')
+                    option.setName("texts")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'textos'
+                    })
+                        .setDescription('Text to be placed on the meme template separated by semicolon (;)')
                         .setDescriptionLocalizations({
-                            "en-US": 'Text to be placed on the meme template separated by semicolon (;)'
+                            [Locale.SpanishES]: 'Texto que se pondra en la plantilla del meme separado por punto y coma (;)'
                         })
                         .setRequired(true)
                 )
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('personalizado')
-                .setNameLocalizations({
-                    "en-US": "custom"
-                })
-                .setDescription('Crea un meme con tu propia imagen')
+            subcommand.setName("custom")
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'personalizado'
+            })
+                .setDescription("Create a meme with your own image")
                 .setDescriptionLocalizations({
-                    "en-US": "Create a meme with your own image"
+                    [Locale.SpanishES]: 'Crea un meme con tu propia imagen'
                 })
                 .addStringOption(option =>
-                    option.setName('imagen')
-                        .setDescription('URL de la imagen que se usara')
+                    option.setName('image')
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'imagen'
+                        })
+                        .setDescription("Image URL to use")
                         .setDescriptionLocalizations({
-                            "en-US": "Image URL to use"
+                            [Locale.SpanishES]: 'URL de la imagen que se usara'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
-                    option.setName('textos')
-                        .setNameLocalizations({
-                            "en-US": "texts"
-                        })
-                        .setDescription('Texto que se pondra en la plantilla del meme separado por punto y coma (;)')
+                    option.setName("texts")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'textos'
+                    })
+                        .setDescription('Text to be placed on the meme template separated by semicolon (;)')
                         .setDescriptionLocalizations({
-                            "en-US": 'Text to be placed on the meme template separated by semicolon (;)'
+                            [Locale.SpanishES]: 'Texto que se pondra en la plantilla del meme separado por punto y coma (;)'
                         })
                         .setRequired(true)
                 )
@@ -101,7 +108,7 @@ module.exports = {
 
         await interaction.deferReply() // Defer para respuestas de más de 3 segundos
 
-        const TEXTO_ENTRADA = interaction.options.getString('textos') //Texto de entrada
+        const TEXTO_ENTRADA = interaction.options.getString('texts') //Texto de entrada
 
         const remplazos = {
             "?": "~q",
@@ -124,9 +131,9 @@ module.exports = {
         const AUTHOR = interaction.member?.nickname?? interaction.user.username // Si no tiene apodo, se usa el nombre de usuario
 
         switch (interaction.options.getSubcommand()) {
-            case 'predefinido':
+            case 'predefined':
 
-                const ID_PLANTILLA = interaction.options.getString('plantilla')
+                const ID_PLANTILLA = interaction.options.getString('template')
         
                 return interaction.editReply({
                     embeds: [
@@ -137,9 +144,9 @@ module.exports = {
                             .setFooter({text: 'Creado con memegen.link'})
                     ]
                 })
-            case 'personalizado':
+            case 'custom':
 
-                const IMG = options.getString('imagen')
+                const IMG = options.getString('image')
 
                 return interaction.editReply({
                     embeds: [

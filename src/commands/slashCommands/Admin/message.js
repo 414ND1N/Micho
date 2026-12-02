@@ -1,52 +1,79 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder } = require('discord.js')
 const { ChatInputCommandInteraction } = require('discord.js');
 const { COLOR, BOT_NAME } = require('@/config')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("mensaje")
-        .setNameLocalizations({ "en-US": "message" })
-        .setDescription(`${BOT_NAME} dirá el texto que le digas`)
+        .setName("message")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "mensaje"
+        })
+        .setDescription(`${BOT_NAME} will say the text you tell him`)
         .setDescriptionLocalizations({
-            "en-US": `${BOT_NAME} will say the text you tell him`
+            [Locale.SpanishES]: `${BOT_NAME} dirá el texto que le digas`
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand(subcommand =>
-            subcommand.setName("canal")
-            .setNameLocalizations({ "en-US": "channel" })
-            .setDescription('Canal donde deseas que diga')
-            .setDescriptionLocalizations({ "en-US": "Channel where you want to say" })
+            subcommand.setName("channel")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "canal"
+            })
+            .setDescription("Channel where you want to say")
+            .setDescriptionLocalizations({
+                [Locale.SpanishES]: 'Canal donde deseas que diga'
+            })
             .addStringOption(option =>
-                option.setName("texto")
-                    .setNameLocalizations({ "en-US": "text" })
-                    .setDescription('Texto que deseas que diga')
-                    .setDescriptionLocalizations({ "en-US": "Text you want to say" })
+                option.setName("text")
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "texto"
+                })
+                    .setDescription("Text you want to say")
+                    .setDescriptionLocalizations({
+                        [Locale.SpanishES]: 'Texto que deseas que diga'
+                    })
                     .setRequired(true)
             )
             .addChannelOption(option =>
-                option.setName("canal")
-                    .setNameLocalizations({ "en-US": "channel" })
-                    .setDescription('Canal donde deseas que diga')
-                    .setDescriptionLocalizations({ "en-US": "Channel where you want to say" })
+                option.setName("channel")
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "canal"
+                })
+                    .setDescription("Channel where you want to say")
+                    .setDescriptionLocalizations({
+                        [Locale.SpanishES]: 'Canal donde deseas que diga'
+                    })
             )
         )
         .addSubcommand(subcommand =>
-            subcommand.setName("directo")
-            .setNameLocalizations({ "en-US": "direct" })
-            .setDescription('Mensaje directo al usuario')
-            .setDescriptionLocalizations({ "en-US": "Direct message to the user" })
+            subcommand.setName("direct")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "directo"
+            })
+            .setDescription("Direct message to the user")
+            .setDescriptionLocalizations({
+                [Locale.SpanishES]: 'Mensaje directo al usuario'
+            })
             .addUserOption(option =>
-                option.setName("usuario")
-                    .setNameLocalizations({ "en-US": "user" })
-                    .setDescription('Usuario al que deseas enviar el mensaje')
-                    .setDescriptionLocalizations({ "en-US": "User to whom you want to send the message" })
+                option.setName("user")
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "usuario"
+                })
+                    .setDescription("User to whom you want to send the message")
+                    .setDescriptionLocalizations({
+                        [Locale.SpanishES]: 'Usuario al que deseas enviar el mensaje'
+                    })
                     .setRequired(true)
             )
             .addStringOption(option =>
-                option.setName("texto")
-                    .setNameLocalizations({ "en-US": "text" })
-                    .setDescription('Texto que deseas que diga')
-                    .setDescriptionLocalizations({ "en-US": "Text you want to say" })
+                option.setName("text")
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "texto"
+                })
+                    .setDescription("Text you want to say")
+                    .setDescriptionLocalizations({
+                        [Locale.SpanishES]: 'Texto que deseas que diga'
+                    })
                     .setRequired(true)
             )
         )
@@ -56,20 +83,20 @@ module.exports = {
     */
     async execute(interaction){
 
-        const text = interaction.options.getString("texto")
+        const text = interaction.options.getString("text")
         switch(interaction.options.getSubcommand()){
-            case "canal":
+            case "channel":
                 await interaction.deferReply()
 
-                const channel = interaction.options.getChannel("canal") || interaction.channel
+                const channel = interaction.options.getChannel("channel") || interaction.channel
 
                 await channel.sendTyping()
                 channel.send(text)
 
                 return await interaction.deleteReply()
-            case "directo":
+            case "direct":
 
-                const user = interaction.options.getUser('usuario')
+                const user = interaction.options.getUser('user')
                 
                 if(!user) return interaction.reply("No se encontró destinario, vuelve a intentarlo")
 

@@ -1,7 +1,7 @@
 const Channels = require('@/schemas/channels')
 const OpenAI = require('openai');
 
-module.exports = async (message) => {
+module.exports = async (message, api_key, behavior) => {
     if (message.author.bot) return //Si el mensaje es de un bot no hacer nada
 
     // Verificar que el mensaje no empiece con el prefijo
@@ -22,11 +22,11 @@ module.exports = async (message) => {
 
     const openai = new OpenAI({
         baseURL: 'https://api.deepseek.com',
-        apiKey: process.env.OPENAI_API_KEY
+        apiKey: api_key,
     });
 
     let conversationLog = [{
-        role: 'system', content: process.env.OPENAI_BOT_BEHAVIOR //
+        role: 'system', content: behavior
     }];
 
     //Añadir mensajes anteriores

@@ -1,12 +1,16 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder,EmbedBuilder} = require('discord.js')
-const { COLOR, COLOR_ERROR, BOT_NAME } = require('@/config')
+const { COLOR, BOT_NAME } = require('@/config')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("ping")
-        .setDescription(`Ping de ${BOT_NAME}`)
+        .setNameLocalizations({
+            [Locale.SpanishES]: "ping"
+        })
+        .setDescription(`Ping of ${BOT_NAME}`)
         .setDescriptionLocalizations({
-            "en-US": `Ping of ${BOT_NAME}`
+            [Locale.SpanishES]: `Ping de ${BOT_NAME}`
         })
     ,
     async execute(interaction){

@@ -1,3 +1,4 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js')
 const buttonPagination = require('@/utils/button_pagination')
 const axios = require('axios')
@@ -8,40 +9,42 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("amiibo")
         .setNameLocalizations({
-            "en-US": "amiibo"
+            [Locale.SpanishES]: "amiibo"
         })
-        .setDescription("Mostrar información de amiibos")
+        .setDescription("Show amiibo information")
         .setDescriptionLocalizations({
-            "en-US": "Show amiibo information"
+            [Locale.SpanishES]: "Mostrar información de amiibos"
         })
         .addStringOption(option =>
-            option.setName("personaje")
-                .setNameLocalizations({
-                    "en-US": "character"
-                })
-                .setDescription('Personaje a buscar amiibos 🔍')
+            option.setName("character")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "personaje"
+            })
+                .setDescription("Character to search for amiibos 🔍")
                 .setDescriptionLocalizations({
-                    "en-US": "Character to search for amiibos 🔍"
+                    [Locale.SpanishES]: 'Personaje a buscar amiibos 🔍'
                 })
                 .setRequired(true)
         ),
     async execute(interaction) {
 
         try {
-            //USO DE LA API github.com/N3evin/AmiiboAPI
+            //Uso de la API amiiboapi.org
 
-            const character = interaction.options.getString("personaje")
-            const url_api = `https://amiiboapi.com/api/amiibo/?character=${character}`
+            const character = interaction.options.getString("character")
+            const url_api = `https://amiiboapi.org/api/amiibo/?character=${encodeURIComponent(character)}`
             let response = null
 
             //Verificar si existe el amiibo
             try {
+                await interaction.channel.sendTyping()
+                await interaction.deferReply()
                 response = await axios.get(url_api)
             } catch (error) {
-                return interaction.channel.send({
+                return interaction.editReply({
                     embeds: [
                         new EmbedBuilder()
-                            .setColor("Random")
+                            .setColor(COLOR_ERROR)
                             .setDescription(`No se encontró ningún amiibo de \`${character}\``)
                     ],
                     ephemeral: true
@@ -61,8 +64,6 @@ module.exports = {
                 })
             }
 
-            await interaction.channel.sendTyping()
-
             //Páginas
             var embeds = []
 
@@ -71,7 +72,7 @@ module.exports = {
                 embeds.push(
                     new EmbedBuilder()
                         .setTitle(`Amiibo | \`${amiibo.name}\``)
-                        .setImage(amiibo.image)
+                        .setImage(amiibo.imgwebp)
                         .addFields(
                             { name: `Serie`, value: `\`${amiibo.amiiboSeries}\``, inline: true},
                             { name: `Videojuego`, value: `\`${amiibo.gameSeries}\``, inline: true},
@@ -84,7 +85,7 @@ module.exports = {
                 )
             })
             
-            await interaction.deferReply()
+            
             await buttonPagination(interaction, embeds, 80_000, false)
         } catch (error) {
             console.error(error)

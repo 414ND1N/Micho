@@ -112,12 +112,25 @@ module.exports = {
                 setTimeout(() => timestamps.delete(interaction.user.id), cooldownAmount)
 
                 try {
-                    COMANDO.execute(interaction, "/")
+                    await COMANDO.execute(interaction, "/")
                 } catch (e) {
-                    interaction.reply({
-                        content: `**Ha ocurrido un error al ejecutar el comando!**\n*Mira la consola para mas detalle 💀*`
-                    })
-                    console.log(e)
+                    console.error(e)
+                    if (e?.code === 40060) return
+
+                    const errorMessage = {
+                        content: `**Ha ocurrido un error al ejecutar el comando!**\n*Mira la consola para mas detalle 💀*`,
+                        ephemeral: true
+                    }
+
+                    try {
+                        if (interaction.replied || interaction.deferred) {
+                            await interaction.followUp(errorMessage)
+                        } else {
+                            await interaction.reply(errorMessage)
+                        }
+                    } catch (responseError) {
+                        console.error('No se pudo enviar la respuesta de error:', responseError)
+                    }
                     return
                 }
             }

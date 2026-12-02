@@ -1,30 +1,32 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder, EmbedBuilder} = require('discord.js')
 const { COLOR, EIGHT_BALL_OPTIONS } = require('@/config')
+const { EIGHT_BALL } = require('@/images')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("bola8")
+        .setName("eightball")
         .setNameLocalizations({
-            "en-US": "8ball"
+            [Locale.SpanishES]: "bola8"
         })
-        .setDescription("Bola 8 te dará la respuesta a tu pregunta")
+        .setDescription("8ball will give you the answer to your question")
         .setDescriptionLocalizations({
-            "en-US": "8ball will give you the answer to your question"
+            [Locale.SpanishES]: "Bola 8 te dará la respuesta a tu pregunta"
         })
         .addStringOption(option =>
-            option.setName("pregunta")
-                .setNameLocalizations({
-                    "en-US": "question"
-                })
-                .setDescription('Pregunta que deseas que la bola te responda')
+            option.setName("question")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "pregunta"
+            })
+                .setDescription("Question you want the ball to answer")
                 .setDescriptionLocalizations({
-                    "en-US": "Question you want the ball to answer"
+                    [Locale.SpanishES]: 'Pregunta que deseas que la bola te responda'
                 })
                 .setRequired(true)
         ),
     async execute(interaction){
         
-        let pregunta = interaction.options.getString("pregunta")
+        let pregunta = interaction.options.getString("question")
 
         const randomIndex = Math.floor(Math.random() * EIGHT_BALL_OPTIONS.length)
         const item = EIGHT_BALL_OPTIONS[randomIndex]
@@ -35,7 +37,7 @@ module.exports = {
                     .setTitle(`${interaction.user?.username} pregunto: **${pregunta}**`)
                         .setColor(COLOR)
                     .setThumbnail(EIGHT_BALL)
-                    .setDescription(`**Mi respuesta es:** \`${item}\``)
+                    .setDescription(`\`${item}\``)
             ]
         })
     }

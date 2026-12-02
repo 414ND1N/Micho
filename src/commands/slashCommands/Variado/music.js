@@ -1,3 +1,4 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js')
 const { COLOR_ERROR } = require('@/config')
 const { useMainPlayer, useQueue } = require('discord-player')
@@ -15,36 +16,42 @@ const loopFunction = require('@/functions/music/loop')
 module.exports = {
     cooldown: 5,
     CMD: new SlashCommandBuilder()
-        .setName("musica")
+        .setName("music")
         .setNameLocalizations({
-            "en-US": "music"
+            [Locale.SpanishES]: "musica"
         })
-        .setDescription("Control de la reproducción de música")
+        .setDescription("Music playback control")
         .setDescriptionLocalizations({
-            "en-US": "Music playback control"
+            [Locale.SpanishES]: "Control de la reproducción de música"
         })
         .addSubcommand(subcommand =>
-            subcommand.setName('reproducir')
-                .setNameLocalizations({ "en-US": 'play' })
-                .setDescription('Reproduce una canción')
+            subcommand.setName('play')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'reproducir'
+            })
+                .setDescription('Play a song')
                 .setDescriptionLocalizations({
-                    "en-US": 'Play a song'
+                    [Locale.SpanishES]: 'Reproduce una canción'
                 })
                 .addStringOption(option =>
-                    option.setName('consulta')
-                        .setNameLocalizations({ "en-US": 'query' })
-                        .setDescription('Canción a reproducir (url o nombre)')
+                    option.setName('query')
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'consulta'
+                    })
+                        .setDescription('Song to play (url or name)')
                         .setDescriptionLocalizations({
-                            "en-US": 'Song to play (url or name)'
+                            [Locale.SpanishES]: 'Canción a reproducir (url o nombre)'
                         })
                         .setRequired(true)
                 )
                 // .addStringOption(option =>
-                //     option.setName('origen')
-                //         .setNameLocalizations({ "en-US": 'source' })
-                //         .setDescription('Origen de la canción')
+                //     option.setName('source')
+                //         .setNameLocalizations({
+                //             [Locale.SpanishES]: 'origen'
+                //         })
+                //         .setDescription('Song source')
                 //         .setDescriptionLocalizations({
-                //             "en-US": 'Song source'
+                //             [Locale.SpanishES]: 'Origen de la canción'
                 //         })
                 //         .addChoices(
                 //             { name: 'Deezer', value: 'deezer' },
@@ -54,45 +61,53 @@ module.exports = {
                 // )
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('busquedarapida')
-                .setNameLocalizations({ "en-US": 'quicksearch' })
-                .setDescription('Reproduce una canción de manera rápida')
+            subcommand.setName('quicksearch')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'busquedarapida'
+            })
+                .setDescription('Play a song quickly')
                 .setDescriptionLocalizations({
-                    "en-US": 'Play a song quickly'
+                    [Locale.SpanishES]: 'Reproduce una canción de manera rápida'
                 })
                 .addStringOption(option =>
-                    option.setName('consulta')
-                        .setNameLocalizations({ "en-US": 'query' })
-                        .setDescription('Canción a reproducir (url o nombre)')
+                    option.setName('query')
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'consulta'
+                    })
+                        .setDescription('Song to play (url or name)')
                         .setDescriptionLocalizations({
-                            "en-US": 'Song to play (url or name)'
+                            [Locale.SpanishES]: 'Canción a reproducir (url o nombre)'
                         })
                         .setRequired(true)
                 )
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('detener')
-                .setNameLocalizations({ "en-US": 'stop' })
-                .setDescription('Detiene la reproducción de la música')
+            subcommand.setName('stop')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'detener'
+            })
+                .setDescription('Stop music playback')
                 .setDescriptionLocalizations({
-                    "en-US": 'Stop music playback'
+                    [Locale.SpanishES]: 'Detiene la reproducción de la música'
                 })
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('cola')
-                .setNameLocalizations({ "en-US": 'queue' })
-                .setDescription('Lista la música que está en la cola de reproducción')
+            subcommand.setName('queue')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'cola'
+            })
+                .setDescription('List the music that is in the playback queue')
                 .setDescriptionLocalizations({
-                    "en-US": 'List the music that is in the playback queue'
+                    [Locale.SpanishES]: 'Lista la música que está en la cola de reproducción'
                 })
                 .addStringOption(option =>
-                    option.setName('tipo')
-                        .setNameLocalizations({
-                            "en-US": 'type'
-                        })
-                        .setDescription('Tipo de cola a mostrar')
+                    option.setName('type')
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'tipo'
+                    })
+                        .setDescription('Type of queue to show')
                         .setDescriptionLocalizations({
-                            "en-US": 'Type of queue to show'
+                            [Locale.SpanishES]: 'Tipo de cola a mostrar'
                         })
                         .addChoices(
                             { name: 'Actual', value: 'current' },
@@ -101,17 +116,22 @@ module.exports = {
                 )
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('volumen')
-                .setNameLocalizations({ "en-US": 'volume' })
-                .setDescription('Volumen para la música en reproducción')
+            subcommand.setName('volume')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'volumen'
+            })
+                .setDescription('Volume for music playback')
                 .setDescriptionLocalizations({
-                    "en-US": 'Volume for music playback'
+                    [Locale.SpanishES]: 'Volumen para la música en reproducción'
                 })
                 .addNumberOption(option =>
-                    option.setName('porcentaje')
-                        .setDescription('Porcentaje para la música en reproducción')
+                    option.setName('percentage')
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'porcentaje'
+                        })
+                        .setDescription('Percentage for music playback')
                         .setDescriptionLocalizations({
-                            "en-US": 'Percentage for music playback'
+                            [Locale.SpanishES]: 'Porcentaje para la música en reproducción'
                         })
                         .setRequired(true)
                         .setMinValue(0)
@@ -119,36 +139,42 @@ module.exports = {
                 )
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('controlar')
-                .setNameLocalizations({ "en-US": 'control' })
-                .setDescription('Controlar la música en reproducción')
+            subcommand.setName('control')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'controlar'
+            })
+                .setDescription('Control the music playing')
                 .setDescriptionLocalizations({
-                    "en-US": 'Control the music playing'
+                    [Locale.SpanishES]: 'Controlar la música en reproducción'
                 })
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('limpiar')
-                .setNameLocalizations({ "en-US": 'clear' })
-                .setDescription('Limpia la cola de reproducción')
+            subcommand.setName('clear')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'limpiar'
+            })
+                .setDescription('Clear the playback queue')
                 .setDescriptionLocalizations({
-                    "en-US": 'Clear the playback queue'
+                    [Locale.SpanishES]: 'Limpia la cola de reproducción'
                 })
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('bucle')
-                .setNameLocalizations({ "en-US": 'loop' })
-                .setDescription('Controla el bucle de la música en reproducción')
+            subcommand.setName('loop')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'bucle'
+            })
+                .setDescription('Control the loop of the music playing')
                 .setDescriptionLocalizations({
-                    "en-US": 'Control the loop of the music playing'
+                    [Locale.SpanishES]: 'Controla el bucle de la música en reproducción'
                 })
                 .addStringOption(option =>
-                    option.setName('tipo')
-                        .setNameLocalizations({
-                            "en-US": 'type'
-                        })
-                        .setDescription('Tipo de bucle a establecer')
+                    option.setName('type')
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'tipo'
+                    })
+                        .setDescription('Type of loop to set')
                         .setDescriptionLocalizations({
-                            "en-US": 'Type of loop to set'
+                            [Locale.SpanishES]: 'Tipo de bucle a establecer'
                         })
                         .addChoices(
                             { name: 'Canción', value: 'song' },
@@ -193,34 +219,33 @@ module.exports = {
 
         try {
             switch (subcommand) {
-                case 'reproducir': //Subcommand
-                    const songPlay = interaction.options.getString('consulta')
-                    const sourcePlay = interaction.options.getString('origen') || 'auto'
-                    playFunction(interaction, player, queue, userVoiceChannel, channel, songPlay, sourcePlay)
+                case 'play': //Subcommand
+                    const songPlay = interaction.options.getString('query')
+                    playFunction(interaction, player, queue, userVoiceChannel, channel, songPlay, 'auto')
                     break
-                case 'busquedarapida': //Subcommand
-                    const songQuickplay = interaction.options.getString('consulta')
+                case 'quicksearch': //Subcommand
+                    const songQuickplay = interaction.options.getString('query')
                     quickPlayFunction(interaction, player, queue, userVoiceChannel, channel, songQuickplay)
                     break
-                case 'detener': //Subcommand
+                case 'stop': //Subcommand
                     stopFunction(interaction, queue, userVoiceChannel)
                     break
-                case 'controlar': //Subcommand
+                case 'control': //Subcommand
                     controlFunction(interaction, queue, userVoiceChannel)
                     break
-                case 'cola': //Subcommand
-                    const queueType = interaction.options.getString('tipo') ?? 'current'
+                case 'queue': //Subcommand
+                    const queueType = interaction.options.getString('type') ?? 'current'
                     queueFunction(interaction, queue, userVoiceChannel, queueType)
                     break
-                case 'volumen': //Subcommand
-                    const desiredVolume = interaction.options.getNumber('porcentaje') ?? 50
+                case 'volume': //Subcommand
+                    const desiredVolume = interaction.options.getNumber('percentage') ?? 50
                     volumeFunction(interaction, queue, userVoiceChannel, desiredVolume)
                     break
                 case 'clear': //Subcommand
                     clearFunction(interaction, queue, userVoiceChannel)
                     break
-                case 'bucle': //Subcommand
-                    const loopType = interaction.options.getString('tipo') ?? 'song'
+                case 'loop': //Subcommand
+                    const loopType = interaction.options.getString('type') ?? 'song'
                     loopFunction(interaction, queue, userVoiceChannel, loopType)
                     break
                 default:

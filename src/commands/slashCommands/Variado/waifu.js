@@ -1,3 +1,4 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder, EmbedBuilder, ChatInputCommandInteraction} = require('discord.js')
 const axios = require('axios')
 const { COLOR } = require('@/config')
@@ -6,24 +7,30 @@ const { PEEPO_SUSPICIOUS } = require('@/images')
 module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("waifu")
-        .setDescription("Imagen aleatoria de una mona china")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "waifu"
+        })
+        .setDescription("Random waifu photo")
         .setDescriptionLocalizations({
-            "en-US": "Random waifu photo"
+            [Locale.SpanishES]: "Imagen aleatoria de una mona china"
         })
         .addSubcommand(subcommand =>
             subcommand.setName('sfw')
-                .setDescription('Imagen SFW (Safe For Work)')
+                .setNameLocalizations({
+                    [Locale.SpanishES]: 'sfw'
+                })
+                .setDescription("SFW (Safe For Work) image")
                 .setDescriptionLocalizations({
-                    "en-US": "SFW (Safe For Work) image"
+                    [Locale.SpanishES]: 'Imagen SFW (Safe For Work)'
                 })
                 .addStringOption(option =>
-                    option.setName('categoria')
-                        .setNameLocalizations({
-                            "en-US": "category"
-                        })
-                        .setDescription('Categoría de la imagen')
+                    option.setName("category")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'categoria'
+                    })
+                        .setDescription('Image category')
                         .setDescriptionLocalizations({
-                            "en-US": 'Image category'
+                            [Locale.SpanishES]: 'Categoría de la imagen'
                         })
                         .addChoices(
                             { name: 'Waifu', value: 'waifu' },
@@ -53,18 +60,21 @@ module.exports = {
         )
         .addSubcommand(subcommand =>
             subcommand.setName('nsfw')
-                .setDescription('Imagen NSFW (Not Safe For Work)')
+                .setNameLocalizations({
+                    [Locale.SpanishES]: 'nsfw'
+                })
+                .setDescription("NSFW (Not Safe For Work) image")
                 .setDescriptionLocalizations({
-                    "en-US": "NSFW (Not Safe For Work) image"
+                    [Locale.SpanishES]: 'Imagen NSFW (Not Safe For Work)'
                 })
                 .addStringOption(option =>
-                    option.setName('categoria')
-                        .setNameLocalizations({
-                            "en-US": "category"
-                        })
-                        .setDescription('Categoría de la imagen')
+                    option.setName("category")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'categoria'
+                    })
+                        .setDescription('Image category')
                         .setDescriptionLocalizations({
-                            "en-US": 'Image category'
+                            [Locale.SpanishES]: 'Categoría de la imagen'
                         })
                         .addChoices(
                             { name: 'Waifu', value: 'waifu' },
@@ -80,7 +90,7 @@ module.exports = {
     async execute(interaction){
         
         const sub_command = interaction.options.getSubcommand() // Tipo de la imagen (SFW o NSFW)
-        const categoria = interaction.options.getString('categoria') // Categoría de la imagen
+        const categoria = interaction.options.getString('category') // Categoría de la imagen
 
         if(sub_command == "nsfw" && !interaction.channel.nsfw){
             return interaction.reply({ 

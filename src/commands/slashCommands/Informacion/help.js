@@ -1,3 +1,4 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js')
 const fs = require('fs')
 const buttonPagination = require('@/utils/button_pagination')
@@ -5,13 +6,13 @@ const buttonPagination = require('@/utils/button_pagination')
 module.exports = {
     cooldown: 20,
     CMD: new SlashCommandBuilder()
-        .setName("ayuda")
+        .setName("help")
         .setNameLocalizations({
-            "en-US": "help"
+            [Locale.SpanishES]: "ayuda"
         })
-        .setDescription('Muéstra todos los comandos disponibles 📚')
+        .setDescription('Show all available commands 📚')
         .setDescriptionLocalizations({
-            "en-US": 'Show all available commands 📚'
+            [Locale.SpanishES]: 'Muéstra todos los comandos disponibles 📚'
         })
     ,
     /**

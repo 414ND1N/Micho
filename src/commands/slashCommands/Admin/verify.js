@@ -1,3 +1,4 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits, ChannelType } = require('discord.js')
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js')
 const Roles = require('@/schemas/roles')
@@ -6,17 +7,23 @@ const { ErrorEmbed } = require('@/utils/predifined_components')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("verificar")
-        .setNameLocalizations({ "en-US": "verify" })
-        .setDescription(`Mensaje de verificación`)
-        .setDescriptionLocalizations({ "en-US": "Verification message" })
+        .setName("verify")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "verificar"
+        })
+        .setDescription("Verification message")
+        .setDescriptionLocalizations({
+            [Locale.SpanishES]: `Mensaje de verificación`
+        })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addChannelOption(option =>
-            option.setName('canal')
-                .setNameLocalizations({ "en-US": 'channel' })
-                .setDescription('Canal donde se enviará el mensaje de verificación')
+            option.setName('channel')
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'canal'
+            })
+                .setDescription("Channel where the verification message will be sent")
                 .setDescriptionLocalizations({
-                    "en-US": "Channel where the verification message will be sent",
+                    [Locale.SpanishES]: 'Canal donde se enviará el mensaje de verificación'
                 })
                 .setRequired(true)
                 .addChannelTypes(ChannelType.GuildText)
@@ -25,7 +32,7 @@ module.exports = {
     async execute(interaction) {
 
         await interaction.deferReply()
-        const channel = interaction.options.getChannel("canal")
+        const channel = interaction.options.getChannel("channel")
 
         // Buscar el rol en la bd con el guildID y el nombre
         const ROL_DATA = await Roles.findOne({ guild_id: interaction.guild.id, key: 'verify' })

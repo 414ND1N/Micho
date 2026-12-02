@@ -19,13 +19,12 @@
 
 > 👤 _Basado [**`handler de Dew`**](https://github.com/dewstouh/handler-v14)_
 
-### 📝 Requisitos
+## Requisitos
 
 - [Node.js](https://nodejs.org/es/) v22.2.0 
-- [Discord.js](https://discord.js.org/#/) v14.15.2 ó superior
 - [Ffmpeg](https://ffmpeg.org/download.html) v6.0 ó superior
 
-### 🔧 Funciones
+## Funciones
 
 - Sistema de bienvenida
 - Anticrash
@@ -33,3 +32,40 @@
 - Mensajes privados a usuarios
 - Manejo bot
 - Comandos context menu
+
+## Ejecutar con Docker
+
+### Docker Compose local
+
+1. Copia `Template .env` a `.env` y completa las credenciales del bot y de las APIs.
+2. Coloca el archivo `cookies.txt` en la raíz del proyecto si vas a usar música de YouTube.
+3. Construye la imagen local y ejecuta el bot:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+```
+
+La base de datos SQLite se conserva en `data/bot.db`. Para consultar los logs:
+
+```bash
+docker compose logs -f discordbot
+```
+
+Para detenerlo:
+
+```bash
+docker compose down
+```
+
+## Registros necesarios para comandos con schemas
+
+Realizado con los comandos slash de `<registers | registros>`.  
+
+### Roles
+
+* verify: Rol para asignar a los miembros que se unan al servidor, util para configurar permisos basicos de comandos y canales a este rol.
+
+### Canales
+
+* welcome: Canal de bienvenida para nuevos miembros.
+* suggestions: Canal para recibir sugerencias de los miembros.

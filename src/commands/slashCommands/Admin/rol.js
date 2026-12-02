@@ -1,87 +1,87 @@
-const { SlashCommandBuilder, PermissionFlagsBits , ChannelType } = require('discord.js')
+const { SlashCommandBuilder, PermissionFlagsBits , ChannelType, Locale } = require('discord.js')
 
 module.exports = {
     cooldown: 5,
     CMD: new SlashCommandBuilder()
-        .setName("rol")
+        .setName("role")
         .setNameLocalizations({
-            "en-US": "role"
+            [Locale.SpanishES]: "rol"
         })
-        .setDescription('Administra un rol.')
+        .setDescription('Manage a role.')
         .setDescriptionLocalizations({
-            "en-US": 'Manage a role.'
+            [Locale.SpanishES]: 'Administra un rol.'
         })
         // Agregar
         .addSubcommandGroup(group =>
-            group.setName("agregar")
+            group.setName("give")
                 .setNameLocalizations({
-                    "en-US": "give"
+                    [Locale.SpanishES]: "agregar"
                 })
-                .setDescription("Agregar un rol a un usuario.")
+                .setDescription("Give a role to a user.")
                 .setDescriptionLocalizations({
-                    "en-US": "Give a role to a user."
+                    [Locale.SpanishES]: "Agrega un rol a un usuario."
                 })
                 .addSubcommand(subcommand =>
-                    subcommand.setName("objetivo")
+                    subcommand.setName("target")
                         .setNameLocalizations({
-                            "en-US": "target"
+                            [Locale.SpanishES]: "objetivo"
                         })
-                        .setDescription("Agregar un rol a un usuario.")
+                        .setDescription("Target user to give the role.")
                         .setDescriptionLocalizations({
-                            "en-US": "Give a role to a user."
+                            [Locale.SpanishES]: "Usuario objetivo al que se le dará el rol."
                         })
                         .addUserOption(option =>
-                            option.setName('usuario')
+                            option.setName('user')
                                 .setNameLocalizations({
-                                    "en-US": "user"
+                                    [Locale.SpanishES]: 'usuario'
                                 })
-                                .setDescription("Usuario á agregar rol.")
+                                .setDescription("User to add role.")
                                 .setDescriptionLocalizations({
-                                    "en-US": "User to add role."
+                                    [Locale.SpanishES]: 'Usuario a agregar rol.'
                                 })
                                 .setRequired(true)
                         )
                         .addRoleOption(option =>
-                            option.setName('rol')
+                            option.setName('role')
                                 .setNameLocalizations({
-                                    "en-US": "role"
+                                    [Locale.SpanishES]: 'rol'
                                 })
-                                .setDescription("Rol á agregar al usuario.")
+                                .setDescription('Role to give to the user.')
                                 .setDescriptionLocalizations({
-                                    "en-US": "Role to give to the user."
+                                    [Locale.SpanishES]: 'Rol a agregar al usuario.'
                                 })
                                 .setRequired(true)
                         )
                 )
                 .addSubcommand(subcommand =>
-                    subcommand.setName("canal")
+                    subcommand.setName("voicechannel")
                         .setNameLocalizations({
-                            "en-US": "channel"
+                            [Locale.SpanishES]: "canalvoz"
                         })
-                        .setDescription("Dar un rol a los usuarios en el canal de voz.")
+                        .setDescription("Give a role to the users in the voice channel.")
                         .setDescriptionLocalizations({
-                            "en-US": "Give a role to the users in the voice channel."
+                            [Locale.SpanishES]: "Dar un rol a los usuarios en el canal de voz."
                         })
                         .addChannelOption(option =>
                             option.setName("channel")
                                 .setNameLocalizations({
-                                    "en-US": "channel"
+                                    [Locale.SpanishES]: "canal"
                                 })
-                                .setDescription("Canal donde se encuentran los usuarios a los que se les dará el rol")
+                                .setDescription("Channel where the users to whom the role will be given are located.")
                                 .setDescriptionLocalizations({
-                                    "en-US": "Channel where the users to whom the role will be given are located."
+                                    [Locale.SpanishES]: "Canal donde se encuentran los usuarios a los que se les dará el rol."
                                 })
                                 .setRequired(true)
-                                .addChannelTypes(ChannelType.GuildVoice, ChannelType.GuildText)
+                                .addChannelTypes(ChannelType.GuildVoice)
                         )
                         .addRoleOption(option =>
-                            option.setName('rol')
+                            option.setName('role')
                                 .setNameLocalizations({
-                                    "en-US": "role"
+                                    [Locale.SpanishES]: "rol"
                                 })
-                                .setDescription("Rol a dar a los usuarios.")
+                                .setDescription("Role to give to the users.")
                                 .setDescriptionLocalizations({
-                                    "en-US": "Role to give to the users."
+                                    [Locale.SpanishES]: "Rol a dar a los usuarios."
                                 })
                                 .setRequired(true)
                         )
@@ -89,76 +89,76 @@ module.exports = {
         )
         // Quitar
         .addSubcommandGroup(group =>
-            group.setName("quitar")
+            group.setName("remove")
                 .setNameLocalizations({
-                    "en-US": "remove"
+                    [Locale.SpanishES]: "quitar"
                 })
-                .setDescription("Quitar un rol a un usuario.")
+                .setDescription("Remove a role to a user.")
                 .setDescriptionLocalizations({
-                    "en-US": "Remove a role to a user."
+                    [Locale.SpanishES]: "Quitar un rol a un usuario."
                 })
 
                 .addSubcommand(subcommand =>
-                    subcommand.setName("objetivo")
+                    subcommand.setName("target")
                         .setNameLocalizations({
-                            "en-US": "target"
+                            [Locale.SpanishES]: "objetivo"
                         })
-                        .setDescription("Quitar un rol a un usuario.")
+                        .setDescription("Remove a role to a user.")
                         .setDescriptionLocalizations({
-                            "en-US": "Remove a role to a user."
+                            [Locale.SpanishES]: "Quitar un rol a un usuario."
                         })
                         .addUserOption(option =>
-                            option.setName('usuario')
+                            option.setName('user')
                                 .setNameLocalizations({
-                                    "en-US": "user"
+                                    [Locale.SpanishES]: "usuario"
                                 })
-                                .setDescription("Usuario a quitar rol.")
+                                .setDescription("User to remove role.")
                                 .setDescriptionLocalizations({
-                                    "en-US": "User to remove role."
+                                    [Locale.SpanishES]: "Usuario a quitar rol."
                                 })
                                 .setRequired(true)
                         )
                         .addRoleOption(option =>
-                            option.setName('rol')
+                            option.setName('role')
                                 .setNameLocalizations({
-                                    "en-US": "role"
+                                    [Locale.SpanishES]: "rol"
                                 })
-                                .setDescription("Rol a quitar al usuario.")
+                                .setDescription("Role to remove to the user.")
                                 .setDescriptionLocalizations({
-                                    "en-US": "Role to remove to the user."
+                                    [Locale.SpanishES]: "Rol a quitar al usuario."
                                 })
                                 .setRequired(true)
                         )
                 )
                 .addSubcommand(subcommand =>
-                    subcommand.setName("canal")
+                    subcommand.setName("voicechannel")
                         .setNameLocalizations({
-                            "en-US": "channel"
+                            [Locale.SpanishES]: "canalvoz"
                         })
-                        .setDescription("Quitar un rol a los usuarios en el canal de voz.")
+                        .setDescription("Remove a role to the users in the voice channel.")
                         .setDescriptionLocalizations({
-                            "en-US": "Remove a role to the users in the voice channel."
+                            [Locale.SpanishES]: "Quitar un rol a los usuarios en el canal de voz."
                         })
                         .addChannelOption(option =>
                             option.setName("channel")
                                 .setNameLocalizations({
-                                    "en-US": "channel"
+                                    [Locale.SpanishES]: "canal"
                                 })
-                                .setDescription("Canal donde se encuentran los usuarios a los que se les quitará el rol.")
+                                .setDescription("Channel where the users to whom the role will be removed are located.")
                                 .setDescriptionLocalizations({
-                                    "en-US": "Channel where the users to whom the role will be removed are located."
+                                    [Locale.SpanishES]: "Canal donde se encuentran los usuarios a los que se les quitará el rol."
                                 })
                                 .setRequired(true)
                                 .addChannelTypes(ChannelType.GuildVoice, ChannelType.GuildText)
                         )
                         .addRoleOption(option =>
-                            option.setName('rol')
+                            option.setName('role')
                                 .setNameLocalizations({
-                                    "en-US": "role"
+                                    [Locale.SpanishES]: "rol"
                                 })
-                                .setDescription("Rol a quitar a los usuarios.")
+                                .setDescription("Role to remove to the users.")
                                 .setDescriptionLocalizations({
-                                    "en-US": "Role to remove to the users."
+                                    [Locale.SpanishES]: "Rol a quitar a los usuarios."
                                 })
                                 .setRequired(true)
                         )
@@ -168,16 +168,16 @@ module.exports = {
     ,
     async execute(interaction) {
         // constantes
-        const ROLE  = interaction.options.getRole('rol')
+        const ROLE  = interaction.options.getRole('role')
         if (!ROLE) return interaction.reply({
             content: `❌ **No se ha encontrado el rol**`,
             ephemeral: true
         })
 
         switch (interaction.options.getSubcommandGroup()) { // Grupo de subcomandos
-            case "agregar":
+            case "give":
                 switch (interaction.options.getSubcommand()) { // Subcomandos
-                    case "canal":
+                    case "voicechannel":
 
                         // Obtenemos el canal de voz a mutear
                         const _channel = interaction.options.getChannel("channel")
@@ -206,9 +206,9 @@ module.exports = {
                             ephemeral: true
                         })
 
-                    case "objetivo":
+                    case "target":
                         // Accion
-                        const USER = interaction.options.getUser('usuario')
+                        const USER = interaction.options.getUser('user')
                         try {
                             await interaction.guild.members.cache.get(USER.id).roles.add(ROLE)
                             // Respuesta
@@ -230,9 +230,9 @@ module.exports = {
                     content: `❌ **No se ha encontrado la subcomando**`,
                     ephemeral: true
                 })
-            case "quitar":
+            case "remove":
                 switch (interaction.options.getSubcommand()) { // Subcomandos
-                    case "canal":
+                    case "voicechannel":
 
                         // Obtenemos el canal de voz a mutear
                         const _channel = interaction.options.getChannel("channel")
@@ -247,12 +247,10 @@ module.exports = {
                         })
 
                         // Accion
-                        // Iteramos sobre los usuarios en el canal de voz
                         for (const member of _members) {
-                            // Verificar si el usuario es un bot, si es un bot no se desilencia
                             guildMember = member[1]
                             if (!guildMember) continue  
-                            guildMember.roles.add(ROLE)
+                            guildMember.roles.remove(ROLE)
                         }
 
                         // Respuesta
@@ -261,9 +259,9 @@ module.exports = {
                             ephemeral: true
                         })
 
-                    case "objetivo":
+                    case "target":
                         // Accion
-                        const USER = interaction.options.getUser('usuario')
+                        const USER = interaction.options.getUser('user')
                         try {
                             await interaction.guild.members.cache.get(USER.id).roles.remove(ROLE)
                             // Respuesta

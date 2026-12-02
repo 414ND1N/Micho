@@ -1,3 +1,4 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, ChatInputCommandInteraction, PermissionFlagsBits, EmbedBuilder } = require('discord.js')
 const Channels = require('@/schemas/channels')
 const Roles = require('@/schemas/roles')
@@ -7,128 +8,128 @@ const { COLOR } = require('@/config')
 module.exports = {
     cooldown: 5,
     CMD: new SlashCommandBuilder()
-        .setName("registros")
+        .setName("registers")
         .setNameLocalizations({
-            "en-US": "registers"
+            [Locale.SpanishES]: "registros"
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
-        .setDescription('Gestiona registros de canales y roles en la base de datos.')
+        .setDescription('Manage channel and role records in the database.')
         .setDescriptionLocalizations({
-            "en-US": 'Manage channel and role records in the database.'
+            [Locale.SpanishES]: 'Gestiona registros de canales y roles en la base de datos.'
         })
         // Subcomandos para CANALES
         .addSubcommand(subcommand =>
             subcommand
-                .setName('agregar_canal')
+                .setName('add_channel')
                 .setNameLocalizations({
-                    'en-US': 'add_channel'
+                    [Locale.SpanishES]: 'agregar_canal'
                 })
-                .setDescription('Agrega un registro de canal a la base de datos.')
+                .setDescription('Add a channel record to the database.')
                 .setDescriptionLocalizations({
-                    'en-US': 'Add a channel record to the database.'
+                    [Locale.SpanishES]: 'Agrega un registro de canal a la base de datos.'
                 })
                 .addChannelOption(option =>
                     option
-                        .setName('canal')
+                        .setName('channel')
                         .setNameLocalizations({
-                            'en-US': 'channel'
+                            [Locale.SpanishES]: 'canal'
                         })
-                        .setDescription('Canal que se registrara en base de datos.')
+                        .setDescription('Channel to register in database.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Channel to register in database.'
+                            [Locale.SpanishES]: 'Canal que se registrara en base de datos.'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
                     option
-                        .setName('llave')
+                        .setName('key')
                         .setNameLocalizations({
-                            'en-US': 'key'
+                            [Locale.SpanishES]: 'llave'
                         })
-                        .setDescription('Llave para identificar el canal en la base de datos.')
+                        .setDescription('Key to identify the channel in the database.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Key to identify the channel in the database.'
+                            [Locale.SpanishES]: 'Llave para identificar el canal en la base de datos.'
                         })
                         .setRequired(true)
                 )
         )
         .addSubcommand(subcommand =>
             subcommand
-                .setName('actualizar_channel')
+                .setName('update_channel')
                 .setNameLocalizations({
-                    'en-US': 'update_channel'
+                    [Locale.SpanishES]: 'actualizar_channel'
                 })
-                .setDescription('Actualiza la llave de un canal registrado.')
+                .setDescription('Update the key of a registered channel.')
                 .setDescriptionLocalizations({
-                    'en-US': 'Update the key of a registered channel.'
+                    [Locale.SpanishES]: 'Actualiza la llave de un canal registrado.'
                 })
                 .addChannelOption(option =>
                     option
-                        .setName('canal')
+                        .setName('channel')
                         .setNameLocalizations({
-                            'en-US': 'channel'
+                            [Locale.SpanishES]: 'canal'
                         })
-                        .setDescription('Canal a actualizar.')
+                        .setDescription('Channel to update.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Channel to update.'
+                            [Locale.SpanishES]: 'Canal a actualizar.'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
                     option
-                        .setName('nueva_llave')
+                        .setName('new_key')
                         .setNameLocalizations({
-                            'en-US': 'new_key'
+                            [Locale.SpanishES]: 'nueva_llave'
                         })
-                        .setDescription('Nueva llave para el canal.')
+                        .setDescription('New key for the channel.')
                         .setDescriptionLocalizations({
-                            'en-US': 'New key for the channel.'
+                            [Locale.SpanishES]: 'Nueva llave para el canal.'
                         })
                         .setRequired(true)
                 )
         )
         .addSubcommand(subcommand =>
             subcommand
-                .setName('listar_canales')
+                .setName('list_channels')
                 .setNameLocalizations({
-                    'en-US': 'list_channels'
+                    [Locale.SpanishES]: 'listar_canales'
                 })
-                .setDescription('Muestra todos los canales registrados del servidor.')
+                .setDescription('Show all registered channels of the server.')
                 .setDescriptionLocalizations({
-                    'en-US': 'Show all registered channels of the server.'
+                    [Locale.SpanishES]: 'Muestra todos los canales registrados del servidor.'
                 })
         )
         .addSubcommand(subcommand =>
             subcommand
-                .setName('eliminar_canal')
+                .setName('delete_channel')
                 .setNameLocalizations({
-                    'en-US': 'delete_channel'
+                    [Locale.SpanishES]: 'eliminar_canal'
                 })
-                .setDescription('Elimina el registro de un canal de la base de datos.')
+                .setDescription('Delete a channel record from the database.')
                 .setDescriptionLocalizations({
-                    'en-US': 'Delete a channel record from the database.'
+                    [Locale.SpanishES]: 'Elimina el registro de un canal de la base de datos.'
                 })
                 .addChannelOption(option =>
                     option
-                        .setName('canal')
+                        .setName('channel')
                         .setNameLocalizations({
-                            'en-US': 'channel'
+                            [Locale.SpanishES]: 'canal'
                         })
-                        .setDescription('Canal a eliminar.')
+                        .setDescription('Channel to delete.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Channel to delete.'
+                            [Locale.SpanishES]: 'Canal a eliminar.'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
                     option
-                        .setName('llave')
+                        .setName('key')
                         .setNameLocalizations({
-                            'en-US': 'key'
+                            [Locale.SpanishES]: 'llave'
                         })
-                        .setDescription('Llave del registro a eliminar.')
+                        .setDescription('Key of the record to delete.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Key of the record to delete.'
+                            [Locale.SpanishES]: 'Llave del registro a eliminar.'
                         })
                         .setRequired(true)
                 )
@@ -136,116 +137,116 @@ module.exports = {
         // Subcomandos para ROLES
         .addSubcommand(subcommand =>
             subcommand
-                .setName('agregar_rol')
+                .setName('add_role')
                 .setNameLocalizations({
-                    'en-US': 'add_role'
+                    [Locale.SpanishES]: 'agregar_rol'
                 })
-                .setDescription('Agrega un registro de rol a la base de datos.')
+                .setDescription('Add a role record to the database.')
                 .setDescriptionLocalizations({
-                    'en-US': 'Add a role record to the database.'
+                    [Locale.SpanishES]: 'Agrega un registro de rol a la base de datos.'
                 })
                 .addRoleOption(option =>
                     option
-                        .setName('rol')
+                        .setName('role')
                         .setNameLocalizations({
-                            'en-US': 'role'
+                            [Locale.SpanishES]: 'rol'
                         })
-                        .setDescription('Rol que se registrara en base de datos.')
+                        .setDescription('Role to register in database.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Role to register in database.'
+                            [Locale.SpanishES]: 'Rol que se registrara en base de datos.'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
                     option
-                        .setName('llave')
+                        .setName('key')
                         .setNameLocalizations({
-                            'en-US': 'key'
+                            [Locale.SpanishES]: 'llave'
                         })
-                        .setDescription('Llave para identificar el rol en la base de datos.')
+                        .setDescription('Key to identify the role in the database.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Key to identify the role in the database.'
+                            [Locale.SpanishES]: 'Llave para identificar el rol en la base de datos.'
                         })
                         .setRequired(true)
                 )
         )
         .addSubcommand(subcommand =>
             subcommand
-                .setName('actualizar_rol')
+                .setName('update_role')
                 .setNameLocalizations({
-                    'en-US': 'update_role'
+                    [Locale.SpanishES]: 'actualizar_rol'
                 })
-                .setDescription('Actualiza la llave de un rol registrado.')
+                .setDescription('Update the key of a registered role.')
                 .setDescriptionLocalizations({
-                    'en-US': 'Update the key of a registered role.'
+                    [Locale.SpanishES]: 'Actualiza la llave de un rol registrado.'
                 })
                 .addRoleOption(option =>
                     option
-                        .setName('rol')
+                        .setName('role')
                         .setNameLocalizations({
-                            'en-US': 'role'
+                            [Locale.SpanishES]: 'rol'
                         })
-                        .setDescription('Rol a actualizar.')
+                        .setDescription('Role to update.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Role to update.'
+                            [Locale.SpanishES]: 'Rol a actualizar.'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
                     option
-                        .setName('nueva_llave')
+                        .setName('new_key')
                         .setNameLocalizations({
-                            'en-US': 'new_key'
+                            [Locale.SpanishES]: 'nueva_llave'
                         })
-                        .setDescription('Nueva llave para el rol.')
+                        .setDescription('New key for the role.')
                         .setDescriptionLocalizations({
-                            'en-US': 'New key for the role.'
+                            [Locale.SpanishES]: 'Nueva llave para el rol.'
                         })
                         .setRequired(true)
                 )
         )
         .addSubcommand(subcommand =>
             subcommand
-                .setName('listar_roles')
+                .setName('list_roles')
                 .setNameLocalizations({
-                    'en-US': 'list_roles'
+                    [Locale.SpanishES]: 'listar_roles'
                 })
-                .setDescription('Muestra todos los roles registrados del servidor.')
+                .setDescription('Show all registered roles of the server.')
                 .setDescriptionLocalizations({
-                    'en-US': 'Show all registered roles of the server.'
+                    [Locale.SpanishES]: 'Muestra todos los roles registrados del servidor.'
                 })
         )
         .addSubcommand(subcommand =>
             subcommand
-                .setName('eliminar_rol')
+                .setName('delete_role')
                 .setNameLocalizations({
-                    'en-US': 'delete_role'
+                    [Locale.SpanishES]: 'eliminar_rol'
                 })
-                .setDescription('Elimina el registro de un rol de la base de datos.')
+                .setDescription('Delete a role record from the database.')
                 .setDescriptionLocalizations({
-                    'en-US': 'Delete a role record from the database.'
+                    [Locale.SpanishES]: 'Elimina el registro de un rol de la base de datos.'
                 })
                 .addRoleOption(option =>
                     option
-                        .setName('rol')
+                        .setName('role')
                         .setNameLocalizations({
-                            'en-US': 'role'
+                            [Locale.SpanishES]: 'rol'
                         })
-                        .setDescription('Rol a eliminar.')
+                        .setDescription('Role to delete.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Role to delete.'
+                            [Locale.SpanishES]: 'Rol a eliminar.'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
                     option
-                        .setName('llave')
+                        .setName('key')
                         .setNameLocalizations({
-                            'en-US': 'key'
+                            [Locale.SpanishES]: 'llave'
                         })
-                        .setDescription('Llave del registro a eliminar.')
+                        .setDescription('Key of the record to delete.')
                         .setDescriptionLocalizations({
-                            'en-US': 'Key of the record to delete.'
+                            [Locale.SpanishES]: 'Llave del registro a eliminar.'
                         })
                         .setRequired(true)
                 )
@@ -268,9 +269,9 @@ module.exports = {
         try {
             switch (subcommand) {
                 // AGREGAR CANAL
-                case 'agregar_canal': {
-                    const channel = interaction.options.getChannel('canal')
-                    const key = interaction.options.getString('llave')
+                case 'add_channel': {
+                    const channel = interaction.options.getChannel('channel')
+                    const key = interaction.options.getString('key')
 
                     const channelExists = await Channels.findOne({
                         guild_id: guildID,
@@ -297,9 +298,9 @@ module.exports = {
                 }
 
                 // ACTUALIZAR CANAL
-                case 'actualizar_canal': {
-                    const channel = interaction.options.getChannel('canal')
-                    const newKey = interaction.options.getString('nueva_llave')
+                case 'update_channel': {
+                    const channel = interaction.options.getChannel('channel')
+                    const newKey = interaction.options.getString('new_key')
 
                     const channelExists = await Channels.findOne({
                         guild_id: guildID,
@@ -337,7 +338,7 @@ module.exports = {
                 }
 
                 // LISTAR CANALES
-                case 'listar_canales': {
+                case 'list_channels': {
                     const allChannels = await Channels.findAll()
                     const guildChannels = allChannels.filter(ch => ch.guild_id === guildID)
 
@@ -371,9 +372,9 @@ module.exports = {
                 }
 
                 // ELIMINAR CANAL
-                case 'eliminar_canal': {
-                    const channel = interaction.options.getChannel('canal')
-                    const key = interaction.options.getString('llave')
+                case 'delete_channel': {
+                    const channel = interaction.options.getChannel('channel')
+                    const key = interaction.options.getString('key')
 
                     const channelExists = await Channels.findOne({
                         guild_id: guildID,
@@ -401,9 +402,9 @@ module.exports = {
                 }
 
                 // AGREGAR ROL
-                case 'agregar_rol': {
-                    const role = interaction.options.getRole('rol')
-                    const key = interaction.options.getString('llave')
+                case 'add_role': {
+                    const role = interaction.options.getRole('role')
+                    const key = interaction.options.getString('key')
 
                     const roleExists = await Roles.findOne({
                         guild_id: guildID,
@@ -430,9 +431,9 @@ module.exports = {
                 }
 
                 // ACTUALIZAR ROL
-                case 'actualizar_rol': {
-                    const role = interaction.options.getRole('rol')
-                    const newKey = interaction.options.getString('nueva_llave')
+                case 'update_role': {
+                    const role = interaction.options.getRole('role')
+                    const newKey = interaction.options.getString('new_key')
 
                     const roleExists = await Roles.findOne({
                         guild_id: guildID,
@@ -470,7 +471,7 @@ module.exports = {
                 }
 
                 // LISTAR ROLES
-                case 'listar_roles': {
+                case 'list_roles': {
                     const allRoles = await Roles.findAll()
                     const guildRoles = allRoles.filter(r => r.guild_id === guildID)
 
@@ -504,9 +505,9 @@ module.exports = {
                 }
 
                 // ELIMINAR ROL
-                case 'eliminar_rol': {
-                    const role = interaction.options.getRole('rol')
-                    const key = interaction.options.getString('llave')
+                case 'delete_role': {
+                    const role = interaction.options.getRole('role')
+                    const key = interaction.options.getString('key')
 
                     const roleExists = await Roles.findOne({
                         guild_id: guildID,

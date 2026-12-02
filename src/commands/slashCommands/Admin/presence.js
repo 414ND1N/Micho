@@ -1,29 +1,36 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits, ActivityType} = require('discord.js')
 const { COLOR, BOT_NAME } = require('@/config')
 const { PEEPO_LEAVING } = require('@/images')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("presencia")
-        .setNameLocalizations({ "en-US": "presence" })
-        .setDescription(`Actualizar la presencia de ${BOT_NAME}`)
+        .setName("presence")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "presencia"
+        })
+        .setDescription(`Update ${BOT_NAME}'s presence`)
         .setDescriptionLocalizations({
-            "en-US": `Update ${BOT_NAME}'s presence`
+            [Locale.SpanishES]: `Actualizar la presencia de ${BOT_NAME}`
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand(subcommand => 
-            subcommand.setName('actividad')
-                .setNameLocalizations({ "en-US": "activity" })
-                .setDescription(`Actualiza la actividad de ${BOT_NAME}`)
+            subcommand.setName("activity")
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'actividad'
+            })
+                .setDescription(`Update ${BOT_NAME}'s activity`)
                 .setDescriptionLocalizations({
-                    "en-US": `Update ${BOT_NAME}'s activity`
+                    [Locale.SpanishES]: `Actualiza la actividad de ${BOT_NAME}`
                 })
                 .addStringOption(option =>
-                    option.setName('tipo')
-                        .setNameLocalizations({ "en-US": "type" })
-                        .setDescription('Tipo de actividad al cual actualizar')
+                    option.setName("type")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'tipo'
+                    })
+                        .setDescription('Type of activity to update')
                         .setDescriptionLocalizations({
-                            "en-US": 'Type of activity to update'
+                            [Locale.SpanishES]: 'Tipo de actividad al cual actualizar'
                         })
                         .setRequired(true)
                         .addChoices(
@@ -35,28 +42,34 @@ module.exports = {
                         )
                 )
                 .addStringOption(option =>
-                    option.setName('actividad')
-                        .setNameLocalizations({ "en-US": "activity" })
-                        .setDescription('Setear la actividad actual')
+                    option.setName("activity")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'actividad'
+                    })
+                        .setDescription('Set the current activity')
                         .setDescriptionLocalizations({
-                            "en-US": 'Set the current activity'
+                            [Locale.SpanishES]: 'Setear la actividad actual'
                         })
                         .setRequired(true)    
                 )
         )
         .addSubcommand(subcommand => 
-            subcommand.setName('estado')
-                .setNameLocalizations({ "en-US": "status" })
-                .setDescription(`Actualiza el estado de ${BOT_NAME}`)
+            subcommand.setName("status")
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'estado'
+            })
+                .setDescription(`Update ${BOT_NAME}'s status`)
                 .setDescriptionLocalizations({
-                    "en-US": `Update ${BOT_NAME}'s status`
+                    [Locale.SpanishES]: `Actualiza el estado de ${BOT_NAME}`
                 })
                 .addStringOption(option =>
-                    option.setName('tipo')
-                        .setNameLocalizations({ "en-US": "type" })
-                        .setDescription('Tipo de estado al cual actualizar')
+                    option.setName("type")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: 'tipo'
+                    })
+                        .setDescription('Type of status to update')
                         .setDescriptionLocalizations({
-                            "en-US": 'Type of status to update'
+                            [Locale.SpanishES]: 'Tipo de estado al cual actualizar'
                         })
                         .setRequired(true)
                         .addChoices(
@@ -72,11 +85,11 @@ module.exports = {
         
         const { client } = interaction
         const sub = interaction.options.getSubcommand()
-        const tipo = interaction.options.getString('tipo')
-        const actividad = interaction.options.getString('actividad')
+        const tipo = interaction.options.getString('type')
+        const actividad = interaction.options.getString('activity')
 
         switch (sub){
-            case 'actividad':
+            case 'activity':
                 switch(tipo){
                     case 'Playing':
                         client.user.setActivity(actividad, {type: ActivityType.Playing})
@@ -95,7 +108,7 @@ module.exports = {
                         break
                 }
                 break
-            case 'estado':
+            case 'status':
                 client.user.setPresence({status: tipo})
                 break
         }

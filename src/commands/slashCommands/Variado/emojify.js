@@ -1,38 +1,35 @@
-const {SlashCommandBuilder, EmbedBuilder} = require('discord.js')
-
-const axios = require('axios');
-const url = require('url');
-const onlyEmoji = require('emoji-aware').onlyEmoji;
+const { Locale } = require('discord.js')
+const {SlashCommandBuilder } = require('discord.js')
 
 module.exports = {
     cooldown: 5,
     CMD: new SlashCommandBuilder()
         .setName("emojify")
         .setNameLocalizations({
-            "en-US": "emojify"
+            [Locale.SpanishES]: "emojificar"
         })
-        .setDescription('Trabaja con emojis.')
+        .setDescription('Work with emojis.')
         .setDescriptionLocalizations({
-            "en-US": 'Work with emojis.'
+            [Locale.SpanishES]: 'Trabaja con emojis.'
         })
         .addSubcommand(subcommand =>
-            subcommand.setName("escribir")
-                .setNameLocalizations({
-                    "en-US": "write"
-                })
-                .setDescription("Escribe un texto con emojis.")
+            subcommand.setName("write")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "escribir"
+            })
+                .setDescription("Write a text with emojis.")
                 .setDescriptionLocalizations({
-                    "en-US": "Write a text with emojis."
+                    [Locale.SpanishES]: "Escribe un texto con emojis."
                 })
                 .addStringOption(option =>
                     option
-                        .setName("texto")
+                        .setName("text")
                         .setNameLocalizations({
-                            "en-US": "text"
+                            [Locale.SpanishES]: "texto"
                         })
-                        .setDescription("Texto a convertir con emojis.")
+                        .setDescription("Text to convert with emojis.")
                         .setDescriptionLocalizations({
-                            "en-US": "Text to convert with emojis."
+                            [Locale.SpanishES]: "Texto a convertir con emojis."
                         })
                         .setRequired(true)
                         .setMaxLength(100)
@@ -40,39 +37,16 @@ module.exports = {
                 )
                 .addBooleanOption(option =>
                     option
-                        .setName("invisible")
+                        .setName("hidden")
                         .setNameLocalizations({
-                            "en-US": "hidden"
+                            [Locale.SpanishES]: "invisible"
                         })
-                        .setDescription("Mostrar el texto para los demás.")
+                        .setDescription("Show the text for others.")
                         .setDescriptionLocalizations({
-                            "en-US": "Show the text for others."
+                            [Locale.SpanishES]: "Mostrar el texto para los demás."
                         })
                 )
-        )
-        .addSubcommand(subcommand =>
-            subcommand.setName("mezclar")
-                .setNameLocalizations({
-                    "en-US": "mix"
-                })
-                .setDescription("Mezcla emojis.")
-                .setDescriptionLocalizations({
-                    "en-US": "Mix emojis."
-                })
-                .addStringOption(option =>
-                    option
-                        .setName("emojis")
-                        .setNameLocalizations({
-                            "en-US": "emojis"
-                        })
-                        .setDescription("Emojis a mezclar.")
-                        .setDescriptionLocalizations({
-                            "en-US": "Emojis to mix."
-                        })
-                        .setRequired(true)
-                )
-        )
-        ,
+        ),
     async execute(interaction){
         try {
 
@@ -80,10 +54,10 @@ module.exports = {
             const { options } = interaction
 
             switch (interaction.options.getSubcommand()) {
-                case 'escribir':
+                case 'write':
 
-                    const texto = options.getString("texto")
-                    const hidden = options.getBoolean("invisible")
+                    const texto = options.getString("text")
+                    const hidden = options.getBoolean("hidden")
 
                     var emoji_text = texto
                         .toLowerCase()
@@ -107,50 +81,6 @@ module.exports = {
                         ephemeral: hidden
                     })
                  
-                case 'mezclar':
-                    const eString = options.getString("emojis")
-                    const emojis = onlyEmoji(eString)
-                    const response = `❌ Uno o varios emojis no son válidos en \`${eString}\`!\nTen en cuentas que gestos 👌 y emojis personalizados del servidor \`no son válidos\`.`
-
-                    const output = await axios.get('https://tenor.googleapis.com/v2/featured?'+(
-                        new url.URLSearchParams({
-                            key: process.env.TENOR_API_KEY,
-                            contentfilter: "high",
-                            media_filter: "png_transparent",
-                            component: "proactive",
-                            collection: "emoji_kitchen_v5",
-                            q: emojis.join('_')
-                        }).toString()
-                    ))
-                    
-                    // Validaciones
-                    if(!output){
-                        return interaction.editReply({
-                            content: response,
-                            ephemeral: true
-                        })
-                    } else if (!output.data.results[0]){
-                        return interaction.editReply({
-                            content: response,
-                            ephemeral: true
-                        })
-                    } else if (eString.startsWith('<')|| eString.endsWith('>')){
-                        return interaction.editReply({
-                            content: response,
-                            ephemeral: true
-                        })
-                    }
-
-                    //respuesta con embed
-                    return interaction.editReply({
-                        embeds: [
-                            new EmbedBuilder()
-                                .setImage(output.data.results[0].url)
-                                .setColor("Random")
-                                .setTimestamp()
-                        ]
-                    })
-
                 default:
                     console.log("No existe el subcomando!")
                     interaction.editReply({

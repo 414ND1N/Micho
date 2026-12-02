@@ -58,8 +58,6 @@ module.exports = class extends Client {
         this.login(process.env.BOT_TOKEN)
     }
 
-    // !! Deprecated (Comandos prefix)
-
     async loadCommands() {
         console.log(`(/) Cargando comandos ...`.yellow)
         await this.commands.clear()

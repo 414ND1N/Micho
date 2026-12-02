@@ -1,0 +1,11 @@
+.git
+.gitignore
+.idea
+.vscode
+node_modules
+data
+dist
+.env
+*.env
+cookies.txt
+*.log

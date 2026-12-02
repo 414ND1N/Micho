@@ -1,0 +1,34 @@
+services:
+  discordbot:
+    image: ${DOCKERHUB_IMAGE:-tuusuario/micho-discord-bot}:${IMAGE_TAG:-latest}
+    environment:
+      NODE_ENV: production
+      BOT_TOKEN: ${BOT_TOKEN:?Configura BOT_TOKEN}
+      BOT_ID: ${BOT_ID:-}
+
+      BOT_STATUS: ${BOT_STATUS:-}
+      BOT_STATUS_TYPE: ${BOT_STATUS_TYPE:-}
+      BOT_LANGUAGE: ${BOT_LANGUAGE:-}
+      BOT_RESPONSE_DM: ${BOT_RESPONSE_DM:-}
+      BOT_NAME: ${BOT_NAME:-}
+
+      DEEZER_ARL: ${DEEZER_ARL:-}
+      DEEZER_DECRYPTION_KEY: ${DEEZER_DECRYPTION_KEY:-}
+
+      YOUTUBE_COOKIES_FILE: ${YOUTUBE_COOKIES_FILE:-cookies.txt}
+
+      TENOR_API_KEY: ${TENOR_API_KEY:-}
+
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BOT_BEHAVIOR: ${OPENAI_BOT_BEHAVIOR:-}
+    volumes:
+      - discord_bot_data:/app/data
+      - type: bind
+        source: ${YOUTUBE_COOKIES_HOST_PATH:-./cookies.txt}
+        target: /app/cookies.txt
+        read_only: true
+    restart: unless-stopped
+    init: true
+
+volumes:
+  micho_data:

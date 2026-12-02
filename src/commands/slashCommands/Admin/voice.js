@@ -1,63 +1,64 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder,PermissionFlagsBits, ChannelType} = require('discord.js')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("voz")
+        .setName("voice")
         .setNameLocalizations({
-            "en-US": "voice"
+            [Locale.SpanishES]: "voz"
         })
-        .setDescription('Controla la voz en un canal de voz.')
+        .setDescription('Manage voice in a voice channel.')
         .setDescriptionLocalizations({
-            "en-US": 'Manage voice in a voice channel.'
+            [Locale.SpanishES]: 'Controla la voz en un canal de voz.'
         })
         // Agregar
         .addSubcommandGroup(group =>
-            group.setName("activar")
-                .setNameLocalizations({
-                    "en-US": "enable"
-                })
-                .setDescription("Activar la voz en un canal de voz.")
+            group.setName("enable")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "activar"
+            })
+                .setDescription("Enable voice in a voice channel.")
                 .setDescriptionLocalizations({
-                    "en-US": "Enable voice in a voice channel."
+                    [Locale.SpanishES]: "Activar la voz en un canal de voz."
                 })
             .addSubcommand(subcommand =>
-                subcommand.setName("objetivo")
-                    .setNameLocalizations({
-                        "en-US": "target"
-                    })
-                    .setDescription("Activar voz a un usuario.")
+                subcommand.setName("target")
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "objetivo"
+                })
+                    .setDescription("Enable voice to a user.")
                     .setDescriptionLocalizations({
-                        "en-US": "Enable voice to a user."
+                        [Locale.SpanishES]: "Activar voz a un usuario."
                     })
                     .addUserOption(option =>
-                        option.setName('usuario')
-                            .setNameLocalizations({
-                                "en-US": "user"
-                            })
-                            .setDescription("Usuario a activar voz.")
+                        option.setName("user")
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'usuario'
+                        })
+                            .setDescription("User to enable voice.")
                             .setDescriptionLocalizations({
-                                "en-US": "User to enable voice."
+                                [Locale.SpanishES]: "Usuario a activar voz."
                             })
                             .setRequired(true)
                     )
             )
             .addSubcommand(subcommand =>
-                subcommand.setName("canal")
-                    .setNameLocalizations({
-                        "en-US": "channel"
-                    })
-                    .setDescription("Activar la voz en un canal de voz.")
+                subcommand.setName("channel")
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "canal"
+                })
+                    .setDescription("Enable voice in a voice channel.")
                     .setDescriptionLocalizations({
-                        "en-US": "Enable voice in a voice channel."
+                        [Locale.SpanishES]: "Activar la voz en un canal de voz."
                     })
                     .addChannelOption(option =>
                         option.setName("channel")
-                            .setNameLocalizations({
-                                "en-US": "channel"
-                            })
-                            .setDescription("Canal de voz a activar.")
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: "channel"
+                        })
+                            .setDescription("Voice channel to enable.")
                             .setDescriptionLocalizations({
-                                "en-US": "Voice channel to enable."
+                                [Locale.SpanishES]: "Canal de voz a activar."
                             })
                             .setRequired(true)
                             .addChannelTypes(ChannelType.GuildVoice, ChannelType.GuildStageVoice)
@@ -66,52 +67,52 @@ module.exports = {
         )
         // Quitar
         .addSubcommandGroup(group =>
-            group.setName("desactivar")
-                .setNameLocalizations({
-                    "en-US": "disable"
-                })
-                .setDescription("Desactivar la voz en un canal de voz.")
+            group.setName("disable")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "desactivar"
+            })
+                .setDescription("Disable voice in a voice channel.")
                 .setDescriptionLocalizations({
-                    "en-US": "Disable voice in a voice channel."
+                    [Locale.SpanishES]: "Desactivar la voz en un canal de voz."
                 })
             .addSubcommand(subcommand =>
-                subcommand.setName("objetivo")
-                    .setNameLocalizations({
-                        "en-US": "target"
-                    })
-                    .setDescription("Silenciar a un usuario.")
+                subcommand.setName("target")
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "objetivo"
+                })
+                    .setDescription("Mute a user.")
                     .setDescriptionLocalizations({
-                        "en-US": "Mute a user."
+                        [Locale.SpanishES]: "Silenciar a un usuario."
                     })
                     .addUserOption(option =>
-                        option.setName('usuario')
-                            .setNameLocalizations({
-                                "en-US": "user"
-                            })
-                            .setDescription("Usuario a silenciar.")
+                        option.setName("user")
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'usuario'
+                        })
+                            .setDescription("User to mute.")
                             .setDescriptionLocalizations({
-                                "en-US": "User to mute."
+                                [Locale.SpanishES]: "Usuario a silenciar."
                             })
                             .setRequired(true)
                     )
             )
             .addSubcommand(subcommand =>
-                subcommand.setName("canal")
-                    .setNameLocalizations({
-                        "en-US": "channel"
-                    })
-                    .setDescription("Silenciar un canal de voz.")
+                subcommand.setName("channel")
+                .setNameLocalizations({
+                    [Locale.SpanishES]: "canal"
+                })
+                    .setDescription("Mute a voice channel.")
                     .setDescriptionLocalizations({
-                        "en-US": "Mute a voice channel."
+                        [Locale.SpanishES]: "Silenciar un canal de voz."
                     })
                     .addChannelOption(option =>
                         option.setName("channel")
-                            .setNameLocalizations({
-                                "en-US": "channel"
-                            })
-                            .setDescription("Canal de voz a silenciar.")
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: "channel"
+                        })
+                            .setDescription("Channel to mute.")
                             .setDescriptionLocalizations({
-                                "en-US": "Channel to mute."
+                                [Locale.SpanishES]: "Canal de voz a silenciar."
                             })
                             .setRequired(true)
                             .addChannelTypes(ChannelType.GuildVoice, ChannelType.GuildStageVoice)
@@ -124,12 +125,12 @@ module.exports = {
         
         // Verificar si se debe activar o desactivar la voz
         // 0 = Activar, 1 = Desactivar
-        const _voiceState = interaction.options.getSubcommandGroup() === "activar" ? 0 : 1
+        const _voiceState = interaction.options.getSubcommandGroup() === "enable" ? 0 : 1
 
         switch (interaction.options.getSubcommand()) {
-            case "objetivo":
+            case "target":
                 // Accion
-                const USER = interaction.options.getUser('usuario')
+                const USER = interaction.options.getUser('user')
                 try {
 
                     await interaction.guild.members.cache.get(USER.id).voice.setMute(_voiceState).catch(err =>{})
@@ -152,7 +153,7 @@ module.exports = {
                         ephemeral: true
                     })
                 }
-            case "canal":
+            case "channel":
                 // Obtenemos el canal de voz a mutear
                 const _channel = interaction.options.getChannel("channel")
 

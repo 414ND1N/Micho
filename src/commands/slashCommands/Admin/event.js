@@ -1,35 +1,36 @@
+const { Locale } = require('discord.js')
 // ?¿  Este comando es solo para emitir eventos como prueba
 const { SlashCommandBuilder, PermissionFlagsBits} = require('discord.js')
 module.exports = {
     cooldown: 10,
     CMD: new SlashCommandBuilder()
-        .setName("evento")
+        .setName("event")
         .setNameLocalizations({
-            "en-US": "event"
+            [Locale.SpanishES]: "evento"
         })
-        .setDescription('Maneja eventos del servidor.')
+        .setDescription('Manage server events.')
         .setDescriptionLocalizations({
-            "en-US": 'Manage server events.'
+            [Locale.SpanishES]: 'Maneja eventos del servidor.'
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand(subcommand =>
-            subcommand.setName("emitir")
-                .setNameLocalizations({
-                    "en-US": "emit"
-                })
-                .setDescription("Emite un evento.")
+            subcommand.setName("emit")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "emitir"
+            })
+                .setDescription("Emit an event.")
                 .setDescriptionLocalizations({
-                    "en-US": "Emit an event."
+                    [Locale.SpanishES]: "Emite un evento."
                 })
                 .addStringOption(option =>
                     option
-                        .setName("evento")
+                        .setName("event")
                         .setNameLocalizations({
-                            "en-US": "event"
+                            [Locale.SpanishES]: "evento"
                         })
-                        .setDescription("Nombre del evento.")
+                        .setDescription("Event name.")
                         .setDescriptionLocalizations({
-                            "en-US": "Event name."
+                            [Locale.SpanishES]: "Nombre del evento."
                         })
                         .setRequired(true)
                         .addChoices(
@@ -45,12 +46,11 @@ module.exports = {
     async execute(interaction) {
 
         const { client, member, options} = interaction
-        const EVENT = options.getString("evento")
+        const EVENT = options.getString("event")
 
         try {
             switch (EVENT) {
                 case 'guildMemberAdd':
-                    // client, member
                     client.emit('guildMemberAdd', member)
                     break
     

@@ -1,19 +1,26 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits} = require('discord.js')
 const { COLOR } = require('@/config')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("recargar")
-        .setNameLocalizations({ "en-US": "reload" })
-        .setDescription("Recarga los archivos del bot")
+        .setName("reload")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "recargar"
+        })
+        .setDescription("Reload bot files")
         .setDescriptionLocalizations({
-            "en-US": "Reload bot files"
+            [Locale.SpanishES]: "Recarga los archivos del bot"
         })
         .addStringOption(option =>
-            option.setName("modulo")
-                .setNameLocalizations({ "en-US": "module" })
-                .setDescription("Módulo a recargar")
-                .setDescriptionLocalizations({ "en-US": "Module to reload" })
+            option.setName("module")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "modulo"
+            })
+                .setDescription("Module to reload")
+                .setDescriptionLocalizations({
+                    [Locale.SpanishES]: "Módulo a recargar"
+                })
                 .addChoices(
                     {name: "Comandos", value:"commands"},
                     {name: "Eventos", value:"events"},
@@ -25,7 +32,7 @@ module.exports = {
     async execute(interaction){
         
         const { client } = interaction
-        let args = interaction.options.getString("modulo")
+        let args = interaction.options.getString("module")
         let opcion = "Comandos, Eventos y Handlers"
 
         await interaction.deferReply() // Defer para respuestas de más de 3 segundos

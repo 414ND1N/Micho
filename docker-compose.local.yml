@@ -1,0 +1,6 @@
+services:
+  discordbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: micho-discord-bot:local

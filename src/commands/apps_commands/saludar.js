@@ -1,6 +1,6 @@
 const { EmbedBuilder, ContextMenuCommandBuilder, ApplicationCommandType } = require('discord.js')
 const axios = require('axios')
-const { COLOR, GIF_OPTIONS } = require('@/config')
+const { COLOR } = require('@/config')
 
 module.exports = {
     CMD: new ContextMenuCommandBuilder()
@@ -8,11 +8,6 @@ module.exports = {
         .setType(ApplicationCommandType.User),
 
     async execute(client, interaction) {
-
-        function get_random_option() {
-            const randomIndexOpts = Math.floor(Math.random() * GIF_OPTIONS.length)
-            return GIF_OPTIONS[randomIndexOpts]
-        }
 
         // Usuario que realiza la acción
         const AUTHOR = interaction.member?.nickname?? interaction.user.username // Si no tiene apodo, se usa el nombre de usuario
@@ -22,8 +17,7 @@ module.exports = {
         const MEMBER = interaction.guild.members.cache.get(USUARIO?.id) // Objeto de miembro del usuario
         const USERNAME = MEMBER?.nickname || USUARIO.username || 'todos' // Apodo del usuario
        
-        const query = `${get_random_option()} saying hello`; // Busqueda en Tenor
-        const url_api = `https://tenor.googleapis.com/v2/search?q=${query}&key=${process.env.TENOR_API_KEY}&client_key=my_test_app&limit=8`;
+        const url_api = `https://tenor.googleapis.com/v2/search?q=hello&key=${process.env.TENOR_API_KEY}&client_key=my_test_app&limit=8`;
 
         const response = await axios.get(url_api)
         const randomIndex = Math.floor(Math.random() * response.data.results.length)

@@ -1,57 +1,65 @@
+const { Locale } = require('discord.js')
 const {SlashCommandBuilder, EmbedBuilder} = require('discord.js')
 const { COLOR } = require('@/config')
 
 module.exports = {
     CMD: new SlashCommandBuilder()
-        .setName("elegir")
+        .setName("choose")
         .setNameLocalizations({
-            "en-US": "choose"
+            [Locale.SpanishES]: "elegir"
         })
-        .setDescription('Elige un valor aleatorio')
+        .setDescription("Choose a random value")
         .setDescriptionLocalizations({
-            "en-US": "Choose a random value"
+            [Locale.SpanishES]: 'Elige un valor aleatorio'
         })
         .addSubcommand(subcommand =>
-            subcommand.setName('opciones')
-                .setNameLocalizations({
-                    "en-US": "options"
-                })
-                .setDescription(`Elige entre las opciones dadas`)
+            subcommand.setName("options")
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'opciones'
+            })
+                .setDescription(`Choose between the given options`)
                 .setDescriptionLocalizations({
-                    "en-US": `Choose between the given options`
+                    [Locale.SpanishES]: `Elige entre las opciones dadas`
                 })
                 .addStringOption(option =>
-                option.setName("elecciones")
-                    .setDescription('Opciones a elegir separados por coma (,)')
+                option.setName("choices")
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: "elecciones"
+                    })
+                    .setDescription("Options to choose separated by comma (,)")
                     .setDescriptionLocalizations({
-                        "en-US": "Options to choose separated by comma (,)"
+                        [Locale.SpanishES]: 'Opciones a elegir separados por coma (,)'
                     })
                 )
         )
         .addSubcommand(subcommand =>
-            subcommand.setName('numeros')
-                .setNameLocalizations({
-                    "en-US": "numbers"
-                })
-                .setDescription('Elige un número entre el rango dado')
+            subcommand.setName("numbers")
+            .setNameLocalizations({
+                [Locale.SpanishES]: 'numeros'
+            })
+                .setDescription("Choose a number between the given range")
                 .setDescriptionLocalizations({
-                    "en-US": "Choose a number between the given range"
+                    [Locale.SpanishES]: 'Elige un número entre el rango dado'
                 })
                 .addIntegerOption(option =>
-                    option.setName("maximo")
-                        .setNameLocalizations({"en-US": 'maximum'})
-                        .setDescription('Número máximo')
+                    option.setName('maximum')
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: "maximo"
+                    })
+                        .setDescription('Maximum number')
                         .setDescriptionLocalizations({
-                            "en-US": 'Maximum number'
+                            [Locale.SpanishES]: 'Número máximo'
                         })
                         .setRequired(true)
                 )
                 .addIntegerOption(option =>
-                    option.setName("minimo")
-                        .setNameLocalizations({"en-US": 'minimum'})
-                        .setDescription('Número mínimo')
+                    option.setName('minimum')
+                    .setNameLocalizations({
+                        [Locale.SpanishES]: "minimo"
+                    })
+                        .setDescription('Minimum number')
                         .setDescriptionLocalizations({
-                            "en-US": 'Minimum number'
+                            [Locale.SpanishES]: 'Número mínimo'
                         })
                 )
         ),
@@ -62,9 +70,8 @@ module.exports = {
         let args, opciones, rIndex
 
         switch (SUB) {
-            case 'opciones':
             case 'options':
-                args = interaction.options.getString("elecciones")
+                args = interaction.options.getString("choices")
                 opciones = args.split(",")
                 rIndex = Math.floor(Math.random() * opciones.length)
 
@@ -77,11 +84,9 @@ module.exports = {
                             .setDescription(`Elegí \`${opciones[rIndex]}\` 🧐`)
                     ]
                 })
-            case 'numeros':
             case 'numbers':
-                args = interaction.options.getString("elecciones")
-                let min = interaction.options.getInteger("minimo") || 0 //si no viene el minimo, poner 0
-                let max = interaction.options.getInteger("maximo") // valor maximo siempre viene
+                let min = interaction.options.getInteger("minimum") || 0 //si no viene el minimo, poner 0
+                let max = interaction.options.getInteger("maximum") // valor maximo siempre viene
                 rIndex = Math.floor(Math.random() * (max - min + 1)) + min //random entre el rango dado
 
                 await interaction.channel.sendTyping()

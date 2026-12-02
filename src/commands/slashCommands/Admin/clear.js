@@ -1,3 +1,4 @@
+const { Locale } = require('discord.js')
 const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js')
 const { COLOR, COLOR_ERROR } = require('@/config')
 const { PEEPO_OK, PEEPO_SUSPICIOUS, PEEPO_SHOOTING } = require('@/images')
@@ -5,55 +6,66 @@ const BULK_DELETE_LIMIT = 100
 const MAX_AMOUNT_MS = 14 * 24 * 60 * 60 * 1000 // 14 días en milisegundos
 
 module.exports = {
+    cooldown: 15,
     CMD: new SlashCommandBuilder()
-        .setName("limpiar")
-        .setNameLocalizations({ "en-US": "clear" })
-        .setDescription("Elimina los mensajes indicados del canal")
+        .setName("clear")
+        .setNameLocalizations({
+            [Locale.SpanishES]: "limpiar"
+        })
+        .setDescription("Deletes the indicated messages from the channel")
         .setDescriptionLocalizations({
-            "en-US": "Deletes the indicated messages from the channel",
+            [Locale.SpanishES]: "Elimina los mensajes indicados del canal"
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addNumberOption(option =>
-            option.setName("mensajes")
-                .setNameLocalizations({ "en-US": "messages" })
-                .setDescription("Número de mensajes a eliminar")
+            option.setName("messages")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "mensajes"
+            })
+                .setDescription("Number of messages to delete")
                 .setDescriptionLocalizations({
-                    "en-US": "Number of messages to delete",
+                    [Locale.SpanishES]: "Número de mensajes a eliminar"
                 })
                 .setRequired(true)
                 .setMinValue(1)
                 .setMaxValue(250)
         )
         .addStringOption(option =>
-            option.setName("contiene")
-                .setNameLocalizations({ "en-US": "contains" })
-                .setDescription("Texto que deben contener los mensajes a eliminar")
+            option.setName("contains")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "contiene"
+            })
+                .setDescription("Text that the messages to delete must contain")
                 .setDescriptionLocalizations({
-                    "en-US": "Text that the messages to delete must contain",
+                    [Locale.SpanishES]: "Texto que deben contener los mensajes a eliminar"
                 })
         )
         .addBooleanOption(option =>
-            option.setName("solo-bots")
-                .setNameLocalizations({ "en-US": "bots" })
-                .setDescription("Indica si solo se deben eliminar los mensajes de los bots")
+            option.setName("bots")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "solo-bots"
+            })
+                .setDescription("Indicates if only bot messages should be deleted")
                 .setDescriptionLocalizations({
-                    "en-US": "Indicates if only bot messages should be deleted",
+                    [Locale.SpanishES]: "Indica si solo se deben eliminar los mensajes de los bots"
                 })
         )
         .addUserOption(option =>
-            option.setName("objetivo")
-                .setNameLocalizations({ "en-US": "target" })
-                .setDescription("Indica a quien se desea eliminar los mensajes")
+            option.setName("target")
+            .setNameLocalizations({
+                [Locale.SpanishES]: "objetivo"
+            })
+                .setDescription("Indicates who you want to delete the messages")
                 .setDescriptionLocalizations({
-                    "en-US": "Indicates who you want to delete the messages",
+                    [Locale.SpanishES]: "Indica a quien se desea eliminar los mensajes"
                 })
         ),
     async execute(interaction) {
 
-        let msgNum = interaction.options.getNumber("mensajes") ?? 10
-        const user = interaction.options.getUser("objetivo")
-        const contains = interaction.options.getString("contiene")?.toLowerCase()
-        const botsOnly = interaction.options.getBoolean("solo-bots") ?? false
+        let msgNum = interaction.options.getNumber("messages") ?? 10
+        const user = interaction.options.getUser("target")
+        const contains = interaction.options.getString("contains")?.toLowerCase()
+        const botsOnly = interaction.options.getBoolean("bots") ?? false
 
         let before
         const fetchedMessages = []
@@ -127,6 +139,12 @@ module.exports = {
                     .setThumbnail(PEEPO_SHOOTING)
             ]
         })
-        setTimeout(() => interaction.deleteReply(), 10000)
+        setTimeout(() =>{ 
+            try {
+                interaction.deleteReply()
+            } catch (_) {
+            }
+        }
+        , 10000)
     }
 }   
