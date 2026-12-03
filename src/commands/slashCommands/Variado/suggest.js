@@ -10,11 +10,13 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("suggest")
         .setNameLocalizations({
-            [Locale.SpanishES]: "sugerir"
+            [Locale.SpanishES]: "sugerir",
+            [Locale.SpanishLATAM]: "sugerir"
         })
         .setDescription("Give suggestion to vote in the suggestions channel")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Dar sugerencia a votación en el canal de sugerencias"
+            [Locale.SpanishES]: "Dar sugerencia a votación en el canal de sugerencias",
+            [Locale.SpanishLATAM]: "Dar sugerencia a votación en el canal de sugerencias"
         })
     ,
     async execute(interaction) {

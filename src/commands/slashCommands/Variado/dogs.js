@@ -6,11 +6,13 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("dog")
         .setNameLocalizations({
-            [Locale.SpanishES]: "dogo"
+            [Locale.SpanishES]: "dogo",
+            [Locale.SpanishLATAM]: "dogo"
         })
         .setDescription("Random dog photo")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Foto aleatoria de un perro"
+            [Locale.SpanishES]: "Foto aleatoria de un perro",
+            [Locale.SpanishLATAM]: "Foto aleatoria de un perro"
         }),
 
     async execute(interaction){

@@ -25,31 +25,37 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("anime")
         .setNameLocalizations({
-            [Locale.SpanishES]: "anime"
+            [Locale.SpanishES]: "anime",
+            [Locale.SpanishLATAM]: "anime"
         })
         .setDescription("Obtain information about an anime")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Obtén información sobre un anime"
+            [Locale.SpanishES]: "Obtén información sobre un anime",
+            [Locale.SpanishLATAM]: "Obtén información sobre un anime"
         })
         // Quitar
         .addSubcommandGroup(group =>
             group.setName("manga")
                 .setNameLocalizations({
-                    [Locale.SpanishES]: "manga"
+                    [Locale.SpanishES]: "manga",
+                    [Locale.SpanishLATAM]: "manga"
                 })
                 .setDescription("Obtain information about a manga from MangaDex.")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Obtén información sobre un manga desde MangaDex."
+                    [Locale.SpanishES]: "Obtén información sobre un manga desde MangaDex.",
+                    [Locale.SpanishLATAM]: "Obtén información sobre un manga desde MangaDex."
                 })
 
                 .addSubcommand(subcommand =>
                     subcommand.setName("search")
                         .setNameLocalizations({
-                            [Locale.SpanishES]: "buscar"
+                            [Locale.SpanishES]: "buscar",
+                            [Locale.SpanishLATAM]: "buscar"
                         })
                         .setDescription("Search for a manga by title.")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: "Busca un manga por título."
+                            [Locale.SpanishES]: "Busca un manga por título.",
+                            [Locale.SpanishLATAM]: "Busca un manga por título."
                         })
                 )
         ),

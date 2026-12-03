@@ -7,11 +7,13 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("fortune")
         .setNameLocalizations({
-            [Locale.SpanishES]: "fortuna"
+            [Locale.SpanishES]: "fortuna",
+            [Locale.SpanishLATAM]: "fortuna"
         })
         .setDescription("Fortune cookie message")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Mensaje de la galleta de la fortuna"
+            [Locale.SpanishES]: "Mensaje de la galleta de la fortuna",
+            [Locale.SpanishLATAM]: "Mensaje de la galleta de la fortuna"
         }),
     async execute(interaction) {
         

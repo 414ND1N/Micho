@@ -10,33 +10,39 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("registers")
         .setNameLocalizations({
-            [Locale.SpanishES]: "registros"
+            [Locale.SpanishES]: "registros",
+            [Locale.SpanishLATAM]: "registros"
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .setDescription('Manage channel and role records in the database.')
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: 'Gestiona registros de canales y roles en la base de datos.'
+            [Locale.SpanishES]: 'Gestiona registros de canales y roles en la base de datos.',
+            [Locale.SpanishLATAM]: 'Gestiona registros de canales y roles en la base de datos.'
         })
         // Subcomandos para CANALES
         .addSubcommand(subcommand =>
             subcommand
                 .setName('add_channel')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'agregar_canal'
+                    [Locale.SpanishES]: 'agregar_canal',
+                    [Locale.SpanishLATAM]: 'agregar_canal'
                 })
                 .setDescription('Add a channel record to the database.')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Agrega un registro de canal a la base de datos.'
+                    [Locale.SpanishES]: 'Agrega un registro de canal a la base de datos.',
+                    [Locale.SpanishLATAM]: 'Agrega un registro de canal a la base de datos.'
                 })
                 .addChannelOption(option =>
                     option
                         .setName('channel')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'canal'
+                            [Locale.SpanishES]: 'canal',
+                            [Locale.SpanishLATAM]: 'canal'
                         })
                         .setDescription('Channel to register in database.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Canal que se registrara en base de datos.'
+                            [Locale.SpanishES]: 'Canal que se registrara en base de datos.',
+                            [Locale.SpanishLATAM]: 'Canal que se registrara en base de datos.'
                         })
                         .setRequired(true)
                 )
@@ -44,11 +50,13 @@ module.exports = {
                     option
                         .setName('key')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'llave'
+                            [Locale.SpanishES]: 'llave',
+                            [Locale.SpanishLATAM]: 'llave'
                         })
                         .setDescription('Key to identify the channel in the database.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Llave para identificar el canal en la base de datos.'
+                            [Locale.SpanishES]: 'Llave para identificar el canal en la base de datos.',
+                            [Locale.SpanishLATAM]: 'Llave para identificar el canal en la base de datos.'
                         })
                         .setRequired(true)
                 )
@@ -57,21 +65,25 @@ module.exports = {
             subcommand
                 .setName('update_channel')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'actualizar_channel'
+                    [Locale.SpanishES]: 'actualizar_channel',
+                    [Locale.SpanishLATAM]: 'actualizar_channel'
                 })
                 .setDescription('Update the key of a registered channel.')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Actualiza la llave de un canal registrado.'
+                    [Locale.SpanishES]: 'Actualiza la llave de un canal registrado.',
+                    [Locale.SpanishLATAM]: 'Actualiza la llave de un canal registrado.'
                 })
                 .addChannelOption(option =>
                     option
                         .setName('channel')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'canal'
+                            [Locale.SpanishES]: 'canal',
+                            [Locale.SpanishLATAM]: 'canal'
                         })
                         .setDescription('Channel to update.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Canal a actualizar.'
+                            [Locale.SpanishES]: 'Canal a actualizar.',
+                            [Locale.SpanishLATAM]: 'Canal a actualizar.'
                         })
                         .setRequired(true)
                 )
@@ -79,11 +91,13 @@ module.exports = {
                     option
                         .setName('new_key')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'nueva_llave'
+                            [Locale.SpanishES]: 'nueva_llave',
+                            [Locale.SpanishLATAM]: 'nueva_llave'
                         })
                         .setDescription('New key for the channel.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Nueva llave para el canal.'
+                            [Locale.SpanishES]: 'Nueva llave para el canal.',
+                            [Locale.SpanishLATAM]: 'Nueva llave para el canal.'
                         })
                         .setRequired(true)
                 )
@@ -92,32 +106,38 @@ module.exports = {
             subcommand
                 .setName('list_channels')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'listar_canales'
+                    [Locale.SpanishES]: 'listar_canales',
+                    [Locale.SpanishLATAM]: 'listar_canales'
                 })
                 .setDescription('Show all registered channels of the server.')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Muestra todos los canales registrados del servidor.'
+                    [Locale.SpanishES]: 'Muestra todos los canales registrados del servidor.',
+                    [Locale.SpanishLATAM]: 'Muestra todos los canales registrados del servidor.'
                 })
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('delete_channel')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'eliminar_canal'
+                    [Locale.SpanishES]: 'eliminar_canal',
+                    [Locale.SpanishLATAM]: 'eliminar_canal'
                 })
                 .setDescription('Delete a channel record from the database.')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Elimina el registro de un canal de la base de datos.'
+                    [Locale.SpanishES]: 'Elimina el registro de un canal de la base de datos.',
+                    [Locale.SpanishLATAM]: 'Elimina el registro de un canal de la base de datos.'
                 })
                 .addChannelOption(option =>
                     option
                         .setName('channel')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'canal'
+                            [Locale.SpanishES]: 'canal',
+                            [Locale.SpanishLATAM]: 'canal'
                         })
                         .setDescription('Channel to delete.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Canal a eliminar.'
+                            [Locale.SpanishES]: 'Canal a eliminar.',
+                            [Locale.SpanishLATAM]: 'Canal a eliminar.'
                         })
                         .setRequired(true)
                 )
@@ -125,11 +145,13 @@ module.exports = {
                     option
                         .setName('key')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'llave'
+                            [Locale.SpanishES]: 'llave',
+                            [Locale.SpanishLATAM]: 'llave'
                         })
                         .setDescription('Key of the record to delete.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Llave del registro a eliminar.'
+                            [Locale.SpanishES]: 'Llave del registro a eliminar.',
+                            [Locale.SpanishLATAM]: 'Llave del registro a eliminar.'
                         })
                         .setRequired(true)
                 )
@@ -139,21 +161,25 @@ module.exports = {
             subcommand
                 .setName('add_role')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'agregar_rol'
+                    [Locale.SpanishES]: 'agregar_rol',
+                    [Locale.SpanishLATAM]: 'agregar_rol'
                 })
                 .setDescription('Add a role record to the database.')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Agrega un registro de rol a la base de datos.'
+                    [Locale.SpanishES]: 'Agrega un registro de rol a la base de datos.',
+                    [Locale.SpanishLATAM]: 'Agrega un registro de rol a la base de datos.'
                 })
                 .addRoleOption(option =>
                     option
                         .setName('role')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'rol'
+                            [Locale.SpanishES]: 'rol',
+                            [Locale.SpanishLATAM]: 'rol'
                         })
                         .setDescription('Role to register in database.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Rol que se registrara en base de datos.'
+                            [Locale.SpanishES]: 'Rol que se registrara en base de datos.',
+                            [Locale.SpanishLATAM]: 'Rol que se registrara en base de datos.'
                         })
                         .setRequired(true)
                 )
@@ -161,11 +187,13 @@ module.exports = {
                     option
                         .setName('key')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'llave'
+                            [Locale.SpanishES]: 'llave',
+                            [Locale.SpanishLATAM]: 'llave'
                         })
                         .setDescription('Key to identify the role in the database.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Llave para identificar el rol en la base de datos.'
+                            [Locale.SpanishES]: 'Llave para identificar el rol en la base de datos.',
+                            [Locale.SpanishLATAM]: 'Llave para identificar el rol en la base de datos.'
                         })
                         .setRequired(true)
                 )
@@ -174,21 +202,25 @@ module.exports = {
             subcommand
                 .setName('update_role')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'actualizar_rol'
+                    [Locale.SpanishES]: 'actualizar_rol',
+                    [Locale.SpanishLATAM]: 'actualizar_rol'
                 })
                 .setDescription('Update the key of a registered role.')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Actualiza la llave de un rol registrado.'
+                    [Locale.SpanishES]: 'Actualiza la llave de un rol registrado.',
+                    [Locale.SpanishLATAM]: 'Actualiza la llave de un rol registrado.'
                 })
                 .addRoleOption(option =>
                     option
                         .setName('role')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'rol'
+                            [Locale.SpanishES]: 'rol',
+                            [Locale.SpanishLATAM]: 'rol'
                         })
                         .setDescription('Role to update.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Rol a actualizar.'
+                            [Locale.SpanishES]: 'Rol a actualizar.',
+                            [Locale.SpanishLATAM]: 'Rol a actualizar.'
                         })
                         .setRequired(true)
                 )
@@ -196,11 +228,13 @@ module.exports = {
                     option
                         .setName('new_key')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'nueva_llave'
+                            [Locale.SpanishES]: 'nueva_llave',
+                            [Locale.SpanishLATAM]: 'nueva_llave'
                         })
                         .setDescription('New key for the role.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Nueva llave para el rol.'
+                            [Locale.SpanishES]: 'Nueva llave para el rol.',
+                            [Locale.SpanishLATAM]: 'Nueva llave para el rol.'
                         })
                         .setRequired(true)
                 )
@@ -209,32 +243,38 @@ module.exports = {
             subcommand
                 .setName('list_roles')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'listar_roles'
+                    [Locale.SpanishES]: 'listar_roles',
+                    [Locale.SpanishLATAM]: 'listar_roles'
                 })
                 .setDescription('Show all registered roles of the server.')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Muestra todos los roles registrados del servidor.'
+                    [Locale.SpanishES]: 'Muestra todos los roles registrados del servidor.',
+                    [Locale.SpanishLATAM]: 'Muestra todos los roles registrados del servidor.'
                 })
         )
         .addSubcommand(subcommand =>
             subcommand
                 .setName('delete_role')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'eliminar_rol'
+                    [Locale.SpanishES]: 'eliminar_rol',
+                    [Locale.SpanishLATAM]: 'eliminar_rol'
                 })
                 .setDescription('Delete a role record from the database.')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Elimina el registro de un rol de la base de datos.'
+                    [Locale.SpanishES]: 'Elimina el registro de un rol de la base de datos.',
+                    [Locale.SpanishLATAM]: 'Elimina el registro de un rol de la base de datos.'
                 })
                 .addRoleOption(option =>
                     option
                         .setName('role')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'rol'
+                            [Locale.SpanishES]: 'rol',
+                            [Locale.SpanishLATAM]: 'rol'
                         })
                         .setDescription('Role to delete.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Rol a eliminar.'
+                            [Locale.SpanishES]: 'Rol a eliminar.',
+                            [Locale.SpanishLATAM]: 'Rol a eliminar.'
                         })
                         .setRequired(true)
                 )
@@ -242,11 +282,13 @@ module.exports = {
                     option
                         .setName('key')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'llave'
+                            [Locale.SpanishES]: 'llave',
+                            [Locale.SpanishLATAM]: 'llave'
                         })
                         .setDescription('Key of the record to delete.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Llave del registro a eliminar.'
+                            [Locale.SpanishES]: 'Llave del registro a eliminar.',
+                            [Locale.SpanishLATAM]: 'Llave del registro a eliminar.'
                         })
                         .setRequired(true)
                 )

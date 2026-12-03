@@ -6,31 +6,37 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("event")
         .setNameLocalizations({
-            [Locale.SpanishES]: "evento"
+            [Locale.SpanishES]: "evento",
+            [Locale.SpanishLATAM]: "evento"
         })
         .setDescription('Manage server events.')
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: 'Maneja eventos del servidor.'
+            [Locale.SpanishES]: 'Maneja eventos del servidor.',
+            [Locale.SpanishLATAM]: 'Maneja eventos del servidor.'
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand(subcommand =>
             subcommand.setName("emit")
             .setNameLocalizations({
-                [Locale.SpanishES]: "emitir"
+                [Locale.SpanishES]: "emitir",
+                [Locale.SpanishLATAM]: "emitir"
             })
                 .setDescription("Emit an event.")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Emite un evento."
+                    [Locale.SpanishES]: "Emite un evento.",
+                    [Locale.SpanishLATAM]: "Emite un evento."
                 })
                 .addStringOption(option =>
                     option
                         .setName("event")
                         .setNameLocalizations({
-                            [Locale.SpanishES]: "evento"
+                            [Locale.SpanishES]: "evento",
+                            [Locale.SpanishLATAM]: "evento"
                         })
                         .setDescription("Event name.")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: "Nombre del evento."
+                            [Locale.SpanishES]: "Nombre del evento.",
+                            [Locale.SpanishLATAM]: "Nombre del evento."
                         })
                         .setRequired(true)
                         .addChoices(

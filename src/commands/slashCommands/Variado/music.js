@@ -18,40 +18,48 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("music")
         .setNameLocalizations({
-            [Locale.SpanishES]: "musica"
+            [Locale.SpanishES]: "musica",
+            [Locale.SpanishLATAM]: "musica"
         })
         .setDescription("Music playback control")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Control de la reproducción de música"
+            [Locale.SpanishES]: "Control de la reproducción de música",
+            [Locale.SpanishLATAM]: "Control de la reproducción de música"
         })
         .addSubcommand(subcommand =>
             subcommand.setName('play')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'reproducir'
+                [Locale.SpanishES]: 'reproducir',
+                [Locale.SpanishLATAM]: 'reproducir'
             })
                 .setDescription('Play a song')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Reproduce una canción'
+                    [Locale.SpanishES]: 'Reproduce una canción',
+                    [Locale.SpanishLATAM]: 'Reproduce una canción'
                 })
                 .addStringOption(option =>
                     option.setName('query')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'consulta'
+                        [Locale.SpanishES]: 'consulta',
+                        [Locale.SpanishLATAM]: 'consulta'
                     })
                         .setDescription('Song to play (url or name)')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Canción a reproducir (url o nombre)'
+                            [Locale.SpanishES]: 'Canción a reproducir (url o nombre)',
+                            [Locale.SpanishLATAM]: 'Canción a reproducir (url o nombre)'
                         })
                         .setRequired(true)
                 )
                 // .addStringOption(option =>
                 //     option.setName('source')
                 //         .setNameLocalizations({
-                //             [Locale.SpanishES]: 'origen'
+                //             [Locale.SpanishES]: 'origen',
+                //             [Locale.SpanishLATAM]: 'origen'
                 //         })
                 //         .setDescription('Song source')
                 //         .setDescriptionLocalizations({
-                //             [Locale.SpanishES]: 'Origen de la canción'
+                //             [Locale.SpanishES]: 'Origen de la canción',
+                //             [Locale.SpanishLATAM]: 'Origen de la canción'
                 //         })
                 //         .addChoices(
                 //             { name: 'Deezer', value: 'deezer' },
@@ -63,20 +71,24 @@ module.exports = {
         .addSubcommand(subcommand =>
             subcommand.setName('quicksearch')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'busquedarapida'
+                [Locale.SpanishES]: 'busquedarapida',
+                [Locale.SpanishLATAM]: 'busquedarapida'
             })
                 .setDescription('Play a song quickly')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Reproduce una canción de manera rápida'
+                    [Locale.SpanishES]: 'Reproduce una canción de manera rápida',
+                    [Locale.SpanishLATAM]: 'Reproduce una canción de manera rápida'
                 })
                 .addStringOption(option =>
                     option.setName('query')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'consulta'
+                        [Locale.SpanishES]: 'consulta',
+                        [Locale.SpanishLATAM]: 'consulta'
                     })
                         .setDescription('Song to play (url or name)')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Canción a reproducir (url o nombre)'
+                            [Locale.SpanishES]: 'Canción a reproducir (url o nombre)',
+                            [Locale.SpanishLATAM]: 'Canción a reproducir (url o nombre)'
                         })
                         .setRequired(true)
                 )
@@ -84,40 +96,48 @@ module.exports = {
         .addSubcommand(subcommand =>
             subcommand.setName('stop')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'detener'
+                [Locale.SpanishES]: 'detener',
+                [Locale.SpanishLATAM]: 'detener'
             })
                 .setDescription('Stop music playback')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Detiene la reproducción de la música'
+                    [Locale.SpanishES]: 'Detiene la reproducción de la música',
+                    [Locale.SpanishLATAM]: 'Detiene la reproducción de la música'
                 })
         )
         .addSubcommand(subcommand =>
             subcommand.setName('queue')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'cola'
+                [Locale.SpanishES]: 'cola',
+                [Locale.SpanishLATAM]: 'cola'
             })
                 .setDescription('List the music that is in the playback queue')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Lista la música que está en la cola de reproducción'
+                    [Locale.SpanishES]: 'Lista la música que está en la cola de reproducción',
+                    [Locale.SpanishLATAM]: 'Lista la música que está en la cola de reproducción'
                 })
         )
         .addSubcommand(subcommand =>
             subcommand.setName('volume')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'volumen'
+                [Locale.SpanishES]: 'volumen',
+                [Locale.SpanishLATAM]: 'volumen'
             })
                 .setDescription('Volume for music playback')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Volumen para la música en reproducción'
+                    [Locale.SpanishES]: 'Volumen para la música en reproducción',
+                    [Locale.SpanishLATAM]: 'Volumen para la música en reproducción'
                 })
                 .addNumberOption(option =>
                     option.setName('percentage')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'porcentaje'
+                            [Locale.SpanishES]: 'porcentaje',
+                            [Locale.SpanishLATAM]: 'porcentaje'
                         })
                         .setDescription('Percentage for music playback')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Porcentaje para la música en reproducción'
+                            [Locale.SpanishES]: 'Porcentaje para la música en reproducción',
+                            [Locale.SpanishLATAM]: 'Porcentaje para la música en reproducción'
                         })
                         .setRequired(true)
                         .setMinValue(0)
@@ -127,40 +147,48 @@ module.exports = {
         .addSubcommand(subcommand =>
             subcommand.setName('control')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'controlar'
+                [Locale.SpanishES]: 'controlar',
+                [Locale.SpanishLATAM]: 'controlar'
             })
                 .setDescription('Control the music playing')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Controlar la música en reproducción'
+                    [Locale.SpanishES]: 'Controlar la música en reproducción',
+                    [Locale.SpanishLATAM]: 'Controlar la música en reproducción'
                 })
         )
         .addSubcommand(subcommand =>
             subcommand.setName('clear')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'limpiar'
+                [Locale.SpanishES]: 'limpiar',
+                [Locale.SpanishLATAM]: 'limpiar'
             })
                 .setDescription('Clear the playback queue')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Limpia la cola de reproducción'
+                    [Locale.SpanishES]: 'Limpia la cola de reproducción',
+                    [Locale.SpanishLATAM]: 'Limpia la cola de reproducción'
                 })
         )
         .addSubcommand(subcommand =>
             subcommand.setName('loop')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'bucle'
+                [Locale.SpanishES]: 'bucle',
+                [Locale.SpanishLATAM]: 'bucle'
             })
                 .setDescription('Control the loop of the music playing')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Controla el bucle de la música en reproducción'
+                    [Locale.SpanishES]: 'Controla el bucle de la música en reproducción',
+                    [Locale.SpanishLATAM]: 'Controla el bucle de la música en reproducción'
                 })
                 .addStringOption(option =>
                     option.setName('type')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'tipo'
+                        [Locale.SpanishES]: 'tipo',
+                        [Locale.SpanishLATAM]: 'tipo'
                     })
                         .setDescription('Type of loop to set')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Tipo de bucle a establecer'
+                            [Locale.SpanishES]: 'Tipo de bucle a establecer',
+                            [Locale.SpanishLATAM]: 'Tipo de bucle a establecer'
                         })
                         .addChoices(
                             { name: 'Canción', value: 'song' },

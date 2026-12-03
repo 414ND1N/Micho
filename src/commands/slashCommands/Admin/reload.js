@@ -6,20 +6,24 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("reload")
         .setNameLocalizations({
-            [Locale.SpanishES]: "recargar"
+            [Locale.SpanishES]: "recargar",
+            [Locale.SpanishLATAM]: "recargar"
         })
         .setDescription("Reload bot files")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Recarga los archivos del bot"
+            [Locale.SpanishES]: "Recarga los archivos del bot",
+            [Locale.SpanishLATAM]: "Recarga los archivos del bot"
         })
         .addStringOption(option =>
             option.setName("module")
             .setNameLocalizations({
-                [Locale.SpanishES]: "modulo"
+                [Locale.SpanishES]: "modulo",
+                [Locale.SpanishLATAM]: "modulo"
             })
                 .setDescription("Module to reload")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Módulo a recargar"
+                    [Locale.SpanishES]: "Módulo a recargar",
+                    [Locale.SpanishLATAM]: "Módulo a recargar"
                 })
                 .addChoices(
                     {name: "Comandos", value:"commands"},

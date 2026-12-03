@@ -10,21 +10,25 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("clear")
         .setNameLocalizations({
-            [Locale.SpanishES]: "limpiar"
+            [Locale.SpanishES]: "limpiar",
+            [Locale.SpanishLATAM]: "limpiar"
         })
         .setDescription("Deletes the indicated messages from the channel")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Elimina los mensajes indicados del canal"
+            [Locale.SpanishES]: "Elimina los mensajes indicados del canal",
+            [Locale.SpanishLATAM]: "Elimina los mensajes indicados del canal"
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addNumberOption(option =>
             option.setName("messages")
             .setNameLocalizations({
-                [Locale.SpanishES]: "mensajes"
+                [Locale.SpanishES]: "mensajes",
+                [Locale.SpanishLATAM]: "mensajes"
             })
                 .setDescription("Number of messages to delete")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Número de mensajes a eliminar"
+                    [Locale.SpanishES]: "Número de mensajes a eliminar",
+                    [Locale.SpanishLATAM]: "Número de mensajes a eliminar"
                 })
                 .setRequired(true)
                 .setMinValue(1)
@@ -33,31 +37,37 @@ module.exports = {
         .addStringOption(option =>
             option.setName("contains")
             .setNameLocalizations({
-                [Locale.SpanishES]: "contiene"
+                [Locale.SpanishES]: "contiene",
+                [Locale.SpanishLATAM]: "contiene"
             })
                 .setDescription("Text that the messages to delete must contain")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Texto que deben contener los mensajes a eliminar"
+                    [Locale.SpanishES]: "Texto que deben contener los mensajes a eliminar",
+                    [Locale.SpanishLATAM]: "Texto que deben contener los mensajes a eliminar"
                 })
         )
         .addBooleanOption(option =>
             option.setName("bots")
             .setNameLocalizations({
-                [Locale.SpanishES]: "solo-bots"
+                [Locale.SpanishES]: "solo-bots",
+                [Locale.SpanishLATAM]: "solo-bots"
             })
                 .setDescription("Indicates if only bot messages should be deleted")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Indica si solo se deben eliminar los mensajes de los bots"
+                    [Locale.SpanishES]: "Indica si solo se deben eliminar los mensajes de los bots",
+                    [Locale.SpanishLATAM]: "Indica si solo se deben eliminar los mensajes de los bots"
                 })
         )
         .addUserOption(option =>
             option.setName("target")
             .setNameLocalizations({
-                [Locale.SpanishES]: "objetivo"
+                [Locale.SpanishES]: "objetivo",
+                [Locale.SpanishLATAM]: "objetivo"
             })
                 .setDescription("Indicates who you want to delete the messages")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Indica a quien se desea eliminar los mensajes"
+                    [Locale.SpanishES]: "Indica a quien se desea eliminar los mensajes",
+                    [Locale.SpanishLATAM]: "Indica a quien se desea eliminar los mensajes"
                 })
         ),
     async execute(interaction) {

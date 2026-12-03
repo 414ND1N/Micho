@@ -8,29 +8,35 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("waifu")
         .setNameLocalizations({
-            [Locale.SpanishES]: "waifu"
+            [Locale.SpanishES]: "waifu",
+            [Locale.SpanishLATAM]: "waifu"
         })
         .setDescription("Random waifu photo")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Imagen aleatoria de una mona china"
+            [Locale.SpanishES]: "Imagen aleatoria de una mona china",
+            [Locale.SpanishLATAM]: "Imagen aleatoria de una mona china"
         })
         .addSubcommand(subcommand =>
             subcommand.setName('sfw')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'sfw'
+                    [Locale.SpanishES]: 'sfw',
+                    [Locale.SpanishLATAM]: 'sfw'
                 })
                 .setDescription("SFW (Safe For Work) image")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Imagen SFW (Safe For Work)'
+                    [Locale.SpanishES]: 'Imagen SFW (Safe For Work)',
+                    [Locale.SpanishLATAM]: 'Imagen SFW (Safe For Work)'
                 })
                 .addStringOption(option =>
                     option.setName("category")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'categoria'
+                        [Locale.SpanishES]: 'categoria',
+                        [Locale.SpanishLATAM]: 'categoria'
                     })
                         .setDescription('Image category')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Categoría de la imagen'
+                            [Locale.SpanishES]: 'Categoría de la imagen',
+                            [Locale.SpanishLATAM]: 'Categoría de la imagen'
                         })
                         .addChoices(
                             { name: 'Waifu', value: 'waifu' },
@@ -61,20 +67,24 @@ module.exports = {
         .addSubcommand(subcommand =>
             subcommand.setName('nsfw')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'nsfw'
+                    [Locale.SpanishES]: 'nsfw',
+                    [Locale.SpanishLATAM]: 'nsfw'
                 })
                 .setDescription("NSFW (Not Safe For Work) image")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Imagen NSFW (Not Safe For Work)'
+                    [Locale.SpanishES]: 'Imagen NSFW (Not Safe For Work)',
+                    [Locale.SpanishLATAM]: 'Imagen NSFW (Not Safe For Work)'
                 })
                 .addStringOption(option =>
                     option.setName("category")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'categoria'
+                        [Locale.SpanishES]: 'categoria',
+                        [Locale.SpanishLATAM]: 'categoria'
                     })
                         .setDescription('Image category')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Categoría de la imagen'
+                            [Locale.SpanishES]: 'Categoría de la imagen',
+                            [Locale.SpanishLATAM]: 'Categoría de la imagen'
                         })
                         .addChoices(
                             { name: 'Waifu', value: 'waifu' },

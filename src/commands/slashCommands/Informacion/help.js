@@ -8,11 +8,13 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("help")
         .setNameLocalizations({
-            [Locale.SpanishES]: "ayuda"
+            [Locale.SpanishES]: "ayuda",
+            [Locale.SpanishLATAM]: "ayuda"
         })
         .setDescription('Show all available commands 📚')
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: 'Muéstra todos los comandos disponibles 📚'
+            [Locale.SpanishES]: 'Muéstra todos los comandos disponibles 📚',
+            [Locale.SpanishLATAM]: 'Muéstra todos los comandos disponibles 📚'
         })
     ,
     /**

@@ -6,29 +6,35 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("meme")
         .setNameLocalizations({
-            [Locale.SpanishES]: "meme"
+            [Locale.SpanishES]: "meme",
+            [Locale.SpanishLATAM]: "meme"
         })
         .setDescription("Generate your own meme with templates")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Genera tu propio meme con plantillas"
+            [Locale.SpanishES]: "Genera tu propio meme con plantillas",
+            [Locale.SpanishLATAM]: "Genera tu propio meme con plantillas"
         })
         .addSubcommand(subcommand =>
             subcommand.setName("predefined")
             .setNameLocalizations({
-                [Locale.SpanishES]: 'predefinido'
+                [Locale.SpanishES]: 'predefinido',
+                [Locale.SpanishLATAM]: 'predefinido'
             })
                 .setDescription("Create a meme with a template")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Crea un meme con una plantilla'
+                    [Locale.SpanishES]: 'Crea un meme con una plantilla',
+                    [Locale.SpanishLATAM]: 'Crea un meme con una plantilla'
                 })
                 .addStringOption(option =>
                     option.setName("template")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'plantilla'
+                        [Locale.SpanishES]: 'plantilla',
+                        [Locale.SpanishLATAM]: 'plantilla'
                     })
                         .setDescription("Type of template to use")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Tipo de plantilla que se usara'
+                            [Locale.SpanishES]: 'Tipo de plantilla que se usara',
+                            [Locale.SpanishLATAM]: 'Tipo de plantilla que se usara'
                         })
                         .setRequired(true)
                         .addChoices(
@@ -61,11 +67,13 @@ module.exports = {
                 .addStringOption(option =>
                     option.setName("texts")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'textos'
+                        [Locale.SpanishES]: 'textos',
+                        [Locale.SpanishLATAM]: 'textos'
                     })
                         .setDescription('Text to be placed on the meme template separated by semicolon (;)')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Texto que se pondra en la plantilla del meme separado por punto y coma (;)'
+                            [Locale.SpanishES]: 'Texto que se pondra en la plantilla del meme separado por punto y coma (;)',
+                            [Locale.SpanishLATAM]: 'Texto que se pondra en la plantilla del meme separado por punto y coma (;)'
                         })
                         .setRequired(true)
                 )
@@ -73,31 +81,37 @@ module.exports = {
         .addSubcommand(subcommand =>
             subcommand.setName("custom")
             .setNameLocalizations({
-                [Locale.SpanishES]: 'personalizado'
+                [Locale.SpanishES]: 'personalizado',
+                [Locale.SpanishLATAM]: 'personalizado'
             })
                 .setDescription("Create a meme with your own image")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Crea un meme con tu propia imagen'
+                    [Locale.SpanishES]: 'Crea un meme con tu propia imagen',
+                    [Locale.SpanishLATAM]: 'Crea un meme con tu propia imagen'
                 })
                 .addStringOption(option =>
                     option.setName('image')
                         .setNameLocalizations({
-                            [Locale.SpanishES]: 'imagen'
+                            [Locale.SpanishES]: 'imagen',
+                            [Locale.SpanishLATAM]: 'imagen'
                         })
                         .setDescription("Image URL to use")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'URL de la imagen que se usara'
+                            [Locale.SpanishES]: 'URL de la imagen que se usara',
+                            [Locale.SpanishLATAM]: 'URL de la imagen que se usara'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
                     option.setName("texts")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'textos'
+                        [Locale.SpanishES]: 'textos',
+                        [Locale.SpanishLATAM]: 'textos'
                     })
                         .setDescription('Text to be placed on the meme template separated by semicolon (;)')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Texto que se pondra en la plantilla del meme separado por punto y coma (;)'
+                            [Locale.SpanishES]: 'Texto que se pondra en la plantilla del meme separado por punto y coma (;)',
+                            [Locale.SpanishLATAM]: 'Texto que se pondra en la plantilla del meme separado por punto y coma (;)'
                         })
                         .setRequired(true)
                 )

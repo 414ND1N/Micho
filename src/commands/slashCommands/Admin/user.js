@@ -5,30 +5,36 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("user")
         .setNameLocalizations({
-            [Locale.SpanishES]: "usuario"
+            [Locale.SpanishES]: "usuario",
+            [Locale.SpanishLATAM]: "usuario"
         })
         .setDescription("Manages the information of a user.")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Maneja la información de un usuario."
+            [Locale.SpanishES]: "Maneja la información de un usuario.",
+            [Locale.SpanishLATAM]: "Maneja la información de un usuario."
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand((subcommand) =>
             subcommand.setName("info")
             .setNameLocalizations({
-                [Locale.SpanishES]: "info"
+                [Locale.SpanishES]: "info",
+                [Locale.SpanishLATAM]: "info"
             })
                 .setDescription("Shows you the statistics of a user.")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Te muestra las estadísticas de un usuario."
+                    [Locale.SpanishES]: "Te muestra las estadísticas de un usuario.",
+                    [Locale.SpanishLATAM]: "Te muestra las estadísticas de un usuario."
                 })
                 .addUserOption((option) =>
                     option.setName("user")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: `usuario`
+                        [Locale.SpanishES]: `usuario`,
+                        [Locale.SpanishLATAM]: `usuario`
                     })
                         .setDescription(`Choose the user to see their statistics.`)
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: `Elige al usuario para ver sus estadísticas.`
+                            [Locale.SpanishES]: `Elige al usuario para ver sus estadísticas.`,
+                            [Locale.SpanishLATAM]: `Elige al usuario para ver sus estadísticas.`
                         })
                 )
         ),

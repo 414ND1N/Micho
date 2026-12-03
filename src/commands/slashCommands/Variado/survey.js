@@ -6,72 +6,86 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("poll")
         .setNameLocalizations({
-            [Locale.SpanishES]: "encuesta"
+            [Locale.SpanishES]: "encuesta",
+            [Locale.SpanishLATAM]: "encuesta"
         })
         .setDescription('Manage a poll.')
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: 'Controla una encuesta.'
+            [Locale.SpanishES]: 'Controla una encuesta.',
+            [Locale.SpanishLATAM]: 'Controla una encuesta.'
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.SendPolls)
         .addSubcommand(subcommand =>
             subcommand.setName("create")
             .setNameLocalizations({
-                [Locale.SpanishES]: "crear"
+                [Locale.SpanishES]: "crear",
+                [Locale.SpanishLATAM]: "crear"
             })
                 .setDescription("Create a poll.")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Crea una encuesta."
+                    [Locale.SpanishES]: "Crea una encuesta.",
+                    [Locale.SpanishLATAM]: "Crea una encuesta."
                 })
                 .addStringOption(option =>
                     option.setName('question')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'pregunta'
+                        [Locale.SpanishES]: 'pregunta',
+                        [Locale.SpanishLATAM]: 'pregunta'
                     })
                         .setDescription('Poll question.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Pregunta de la encuesta.'
+                            [Locale.SpanishES]: 'Pregunta de la encuesta.',
+                            [Locale.SpanishLATAM]: 'Pregunta de la encuesta.'
                         })
                         .setRequired(true)
                 )
                 .addStringOption(option =>
                     option.setName('options')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'opciones'
+                        [Locale.SpanishES]: 'opciones',
+                        [Locale.SpanishLATAM]: 'opciones'
                     })
                         .setDescription('Poll options separated by comma.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Opciones de la encuesta separadas por coma.'
+                            [Locale.SpanishES]: 'Opciones de la encuesta separadas por coma.',
+                            [Locale.SpanishLATAM]: 'Opciones de la encuesta separadas por coma.'
                         })
                         .setRequired(true)
                 )
                 .addBooleanOption(option =>
                     option.setName('multiple')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'multiple'
+                        [Locale.SpanishES]: 'multiple',
+                        [Locale.SpanishLATAM]: 'multiple'
                     })
                         .setDescription('Allows selecting multiple options.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Permite seleccionar multiples opciones.'
+                            [Locale.SpanishES]: 'Permite seleccionar multiples opciones.',
+                            [Locale.SpanishLATAM]: 'Permite seleccionar multiples opciones.'
                         })
                 )
         )
         .addSubcommand(subcommand =>
             subcommand.setName("finish")
             .setNameLocalizations({
-                [Locale.SpanishES]: "finalizar"
+                [Locale.SpanishES]: "finalizar",
+                [Locale.SpanishLATAM]: "finalizar"
             })
                 .setDescription("Finish a poll.")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Finaliza una encuesta."
+                    [Locale.SpanishES]: "Finaliza una encuesta.",
+                    [Locale.SpanishLATAM]: "Finaliza una encuesta."
                 })
                 .addStringOption(option =>
                     option.setName('id')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'id'
+                        [Locale.SpanishES]: 'id',
+                        [Locale.SpanishLATAM]: 'id'
                     })
                         .setDescription('Poll ID to finish.')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'ID de la encuesta a finalizar.'
+                            [Locale.SpanishES]: 'ID de la encuesta a finalizar.',
+                            [Locale.SpanishLATAM]: 'ID de la encuesta a finalizar.'
                         })
                         .setRequired(true)
                 )

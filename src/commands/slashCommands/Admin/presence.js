@@ -7,30 +7,36 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("presence")
         .setNameLocalizations({
-            [Locale.SpanishES]: "presencia"
+            [Locale.SpanishES]: "presencia",
+            [Locale.SpanishLATAM]: "presencia"
         })
         .setDescription(`Update ${BOT_NAME}'s presence`)
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: `Actualizar la presencia de ${BOT_NAME}`
+            [Locale.SpanishES]: `Actualizar la presencia de ${BOT_NAME}`,
+            [Locale.SpanishLATAM]: `Actualizar la presencia de ${BOT_NAME}`
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand(subcommand => 
             subcommand.setName("activity")
             .setNameLocalizations({
-                [Locale.SpanishES]: 'actividad'
+                [Locale.SpanishES]: 'actividad',
+                [Locale.SpanishLATAM]: 'actividad'
             })
                 .setDescription(`Update ${BOT_NAME}'s activity`)
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: `Actualiza la actividad de ${BOT_NAME}`
+                    [Locale.SpanishES]: `Actualiza la actividad de ${BOT_NAME}`,
+                    [Locale.SpanishLATAM]: `Actualiza la actividad de ${BOT_NAME}`
                 })
                 .addStringOption(option =>
                     option.setName("type")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'tipo'
+                        [Locale.SpanishES]: 'tipo',
+                        [Locale.SpanishLATAM]: 'tipo'
                     })
                         .setDescription('Type of activity to update')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Tipo de actividad al cual actualizar'
+                            [Locale.SpanishES]: 'Tipo de actividad al cual actualizar',
+                            [Locale.SpanishLATAM]: 'Tipo de actividad al cual actualizar'
                         })
                         .setRequired(true)
                         .addChoices(
@@ -44,11 +50,13 @@ module.exports = {
                 .addStringOption(option =>
                     option.setName("activity")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'actividad'
+                        [Locale.SpanishES]: 'actividad',
+                        [Locale.SpanishLATAM]: 'actividad'
                     })
                         .setDescription('Set the current activity')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Setear la actividad actual'
+                            [Locale.SpanishES]: 'Setear la actividad actual',
+                            [Locale.SpanishLATAM]: 'Setear la actividad actual'
                         })
                         .setRequired(true)    
                 )
@@ -56,20 +64,24 @@ module.exports = {
         .addSubcommand(subcommand => 
             subcommand.setName("status")
             .setNameLocalizations({
-                [Locale.SpanishES]: 'estado'
+                [Locale.SpanishES]: 'estado',
+                [Locale.SpanishLATAM]: 'estado'
             })
                 .setDescription(`Update ${BOT_NAME}'s status`)
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: `Actualiza el estado de ${BOT_NAME}`
+                    [Locale.SpanishES]: `Actualiza el estado de ${BOT_NAME}`,
+                    [Locale.SpanishLATAM]: `Actualiza el estado de ${BOT_NAME}`
                 })
                 .addStringOption(option =>
                     option.setName("type")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: 'tipo'
+                        [Locale.SpanishES]: 'tipo',
+                        [Locale.SpanishLATAM]: 'tipo'
                     })
                         .setDescription('Type of status to update')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Tipo de estado al cual actualizar'
+                            [Locale.SpanishES]: 'Tipo de estado al cual actualizar',
+                            [Locale.SpanishLATAM]: 'Tipo de estado al cual actualizar'
                         })
                         .setRequired(true)
                         .addChoices(

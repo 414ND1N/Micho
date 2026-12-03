@@ -6,30 +6,36 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("emojify")
         .setNameLocalizations({
-            [Locale.SpanishES]: "emojificar"
+            [Locale.SpanishES]: "emojificar",
+            [Locale.SpanishLATAM]: "emojificar"
         })
         .setDescription('Work with emojis.')
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: 'Trabaja con emojis.'
+            [Locale.SpanishES]: 'Trabaja con emojis.',
+            [Locale.SpanishLATAM]: 'Trabaja con emojis.'
         })
         .addSubcommand(subcommand =>
             subcommand.setName("write")
             .setNameLocalizations({
-                [Locale.SpanishES]: "escribir"
+                [Locale.SpanishES]: "escribir",
+                [Locale.SpanishLATAM]: "escribir"
             })
                 .setDescription("Write a text with emojis.")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: "Escribe un texto con emojis."
+                    [Locale.SpanishES]: "Escribe un texto con emojis.",
+                    [Locale.SpanishLATAM]: "Escribe un texto con emojis."
                 })
                 .addStringOption(option =>
                     option
                         .setName("text")
                         .setNameLocalizations({
-                            [Locale.SpanishES]: "texto"
+                            [Locale.SpanishES]: "texto",
+                            [Locale.SpanishLATAM]: "texto"
                         })
                         .setDescription("Text to convert with emojis.")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: "Texto a convertir con emojis."
+                            [Locale.SpanishES]: "Texto a convertir con emojis.",
+                            [Locale.SpanishLATAM]: "Texto a convertir con emojis."
                         })
                         .setRequired(true)
                         .setMaxLength(100)
@@ -39,11 +45,13 @@ module.exports = {
                     option
                         .setName("hidden")
                         .setNameLocalizations({
-                            [Locale.SpanishES]: "invisible"
+                            [Locale.SpanishES]: "invisible",
+                            [Locale.SpanishLATAM]: "invisible"
                         })
                         .setDescription("Show the text for others.")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: "Mostrar el texto para los demás."
+                            [Locale.SpanishES]: "Mostrar el texto para los demás.",
+                            [Locale.SpanishLATAM]: "Mostrar el texto para los demás."
                         })
                 )
         ),

@@ -7,39 +7,47 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("avatar")
         .setNameLocalizations({
-            [Locale.SpanishES]: "avatar"
+            [Locale.SpanishES]: "avatar",
+            [Locale.SpanishLATAM]: "avatar"
         })
         .setDescription(`Update ${BOT_NAME}'s avatar`)
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: `Actualizar el avatar de ${BOT_NAME}`
+            [Locale.SpanishES]: `Actualizar el avatar de ${BOT_NAME}`,
+            [Locale.SpanishLATAM]: `Actualizar el avatar de ${BOT_NAME}`
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommandGroup(subcommandGroup =>
             subcommandGroup
                 .setName("profile")
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'perfil'
+                    [Locale.SpanishES]: 'perfil',
+                    [Locale.SpanishLATAM]: 'perfil',
                 })
                 .setDescription("Set the bot profile image")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Establece la imagen de perfil del bot'
+                    [Locale.SpanishES]: 'Establece la imagen de perfil del bot',
+                    [Locale.SpanishLATAM]: 'Establece la imagen de perfil del bot'
                 })
                 .addSubcommand(subcommand =>
                     subcommand.setName("link")
-                    .setNameLocalizations({
-                        [Locale.SpanishES]: "enlace"
-                    })
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: "enlace",
+                            [Locale.SpanishLATAM]: "enlace"
+                        })
                         .setDescription("Set a static avatar from an url")
                         .setDescriptionLocalizations({
+                            [Locale.SpanishLATAM]: 'Establece un avatar estático desde un enlace',
                             [Locale.SpanishES]: 'Establece un avatar estático desde un enlace'
                         })
                         .addStringOption(option =>
                             option.setName('url')
                                 .setNameLocalizations({
-                                    [Locale.SpanishES]: 'url'
+                                    [Locale.SpanishLATAM]: 'url',
+                                    [Locale.SpanishES]: 'url',
                                 })
                                 .setDescription("Image link to set as avatar")
                                 .setDescriptionLocalizations({
+                                    [Locale.SpanishLATAM]: 'Enlace de la imagen a setear como avatar',
                                     [Locale.SpanishES]: 'Enlace de la imagen a setear como avatar'
                                 })
                                 .setRequired(true)
@@ -47,21 +55,25 @@ module.exports = {
                 )
                 .addSubcommand(subcommand =>
                     subcommand.setName("dynamic")
-                    .setNameLocalizations({
-                        [Locale.SpanishES]: "archivo"
-                    })
+                        .setNameLocalizations({
+                            [Locale.SpanishLATAM]: "archivo",
+                            [Locale.SpanishES]: "archivo",
+                        })
                         .setDescription("Set a dinamic avatar from an image file")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Establece un avatar dinámico desde un archivo'
+                            [Locale.SpanishES]: 'Establece un avatar dinámico desde un archivo',
+                            [Locale.SpanishLATAM]: 'Establece un avatar dinámico desde un archivo',
                         })
                         .addAttachmentOption(option =>
                             option.setName('file')
                                 .setNameLocalizations({
-                                    [Locale.SpanishES]: 'archivo'
+                                    [Locale.SpanishES]: 'archivo',
+                                    [Locale.SpanishLATAM]: 'archivo',
                                 })
                                 .setDescription("File to set as avatar")
                                 .setDescriptionLocalizations({
-                                    [Locale.SpanishES]: 'Archivo a setear como avatar'
+                                    [Locale.SpanishES]: 'Archivo a setear como avatar',
+                                    [Locale.SpanishLATAM]: 'Archivo a setear como avatar',
                                 })
                                 .setRequired(true)
                         )
@@ -71,57 +83,68 @@ module.exports = {
             subcommandGroup
                 .setName("banner")
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'fondo'
+                    [Locale.SpanishES]: 'fondo',
+                    [Locale.SpanishLATAM]: 'fondo',
                 })
                 .setDescription("Set the bot banner")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Establece la imagen de fondo del bot'
+                    [Locale.SpanishES]: 'Establece la imagen de fondo del bot',
+                    [Locale.SpanishLATAM]: 'Establece la imagen de fondo del bot'
                 })
                 .addSubcommand(subcommand =>
                     subcommand.setName("link")
-                    .setNameLocalizations({
-                        [Locale.SpanishES]: "enlace"
-                    })
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: "enlace",
+                            [Locale.SpanishLATAM]: "enlace",
+                        })
                         .setDescription("Set a static avatar from an url")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Establece un avatar estático desde un enlace'
+                            [Locale.SpanishES]: 'Establece un avatar estático desde un enlace',
+                            [Locale.SpanishLATAM]: 'Establece un avatar estático desde un enlace',
                         })
                         .addStringOption(option =>
                             option.setName('url')
                                 .setNameLocalizations({
-                                    [Locale.SpanishES]: 'url'
+                                    [Locale.SpanishES]: 'url',
+                                    [Locale.SpanishLATAM]: 'url',
                                 })
                                 .setDescription("Image link to set as avatar")
                                 .setDescriptionLocalizations({
-                                    [Locale.SpanishES]: 'Enlace de la imagen a setear como avatar'
+                                    [Locale.SpanishES]: 'Enlace de la imagen a setear como avatar',
+                                    [Locale.SpanishLATAM]: 'Enlace de la imagen a setear como avatar',
                                 })
                                 .setRequired(true)
                         )
                 )
                 .addSubcommand(subcommand =>
                     subcommand.setName("dynamic")
-                    .setNameLocalizations({
-                        [Locale.SpanishES]: "archivo"
-                    })
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: "archivo",
+                            [Locale.SpanishLATAM]: "archivo",
+                        })
                         .setDescription("Set a dinamic avatar from an image file")
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Establece un avatar dinámico desde un archivo'
+                            [Locale.SpanishES]: 'Establece un avatar dinámico desde un archivo',
+                            [Locale.SpanishLATAM]: 'Establece un avatar dinámico desde un archivo',
                         })
                         .addAttachmentOption(option =>
                             option.setName('file')
                                 .setNameLocalizations({
-                                    [Locale.SpanishES]: 'archivo'
+                                    [Locale.SpanishES]: 'archivo',
+                                    [Locale.SpanishLATAM]: 'archivo',
                                 })
                                 .setDescription("File to set as avatar")
                                 .setDescriptionLocalizations({
-                                    [Locale.SpanishES]: 'Archivo a setear como avatar'
+                                    [Locale.SpanishES]: 'Archivo a setear como avatar',
+                                    [Locale.SpanishLATAM]: 'Archivo a setear como avatar',
                                 })
                                 .setRequired(true)
                         )
                 )
-        )
-    ,
-
+        ),
+    /**
+    * @param {ChatInputCommandInteraction} interaction
+    */
     async execute(interaction) {
 
         try {

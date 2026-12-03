@@ -7,72 +7,86 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("message")
         .setNameLocalizations({
-            [Locale.SpanishES]: "mensaje"
+            [Locale.SpanishES]: "mensaje",
+            [Locale.SpanishLATAM]: "mensaje"
         })
         .setDescription(`${BOT_NAME} will say the text you tell him`)
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: `${BOT_NAME} dirá el texto que le digas`
+            [Locale.SpanishES]: `${BOT_NAME} dirá el texto que le digas`,
+            [Locale.SpanishLATAM]: `${BOT_NAME} dirá el texto que le digas`
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addSubcommand(subcommand =>
             subcommand.setName("channel")
             .setNameLocalizations({
-                [Locale.SpanishES]: "canal"
+                [Locale.SpanishES]: "canal",
+                [Locale.SpanishLATAM]: "canal"
             })
             .setDescription("Channel where you want to say")
             .setDescriptionLocalizations({
-                [Locale.SpanishES]: 'Canal donde deseas que diga'
+                [Locale.SpanishES]: 'Canal donde deseas que diga',
+                [Locale.SpanishLATAM]: 'Canal donde deseas que diga'
             })
             .addStringOption(option =>
                 option.setName("text")
                 .setNameLocalizations({
-                    [Locale.SpanishES]: "texto"
+                    [Locale.SpanishES]: "texto",
+                    [Locale.SpanishLATAM]: "texto"
                 })
                     .setDescription("Text you want to say")
                     .setDescriptionLocalizations({
-                        [Locale.SpanishES]: 'Texto que deseas que diga'
+                        [Locale.SpanishES]: 'Texto que deseas que diga',
+                        [Locale.SpanishLATAM]: 'Texto que deseas que diga'
                     })
                     .setRequired(true)
             )
             .addChannelOption(option =>
                 option.setName("channel")
                 .setNameLocalizations({
-                    [Locale.SpanishES]: "canal"
+                    [Locale.SpanishES]: "canal",
+                    [Locale.SpanishLATAM]: "canal"
                 })
                     .setDescription("Channel where you want to say")
                     .setDescriptionLocalizations({
-                        [Locale.SpanishES]: 'Canal donde deseas que diga'
+                        [Locale.SpanishES]: 'Canal donde deseas que diga',
+                        [Locale.SpanishLATAM]: 'Canal donde deseas que diga'
                     })
             )
         )
         .addSubcommand(subcommand =>
             subcommand.setName("direct")
             .setNameLocalizations({
-                [Locale.SpanishES]: "directo"
+                [Locale.SpanishES]: "directo",
+                [Locale.SpanishLATAM]: "directo"
             })
             .setDescription("Direct message to the user")
             .setDescriptionLocalizations({
-                [Locale.SpanishES]: 'Mensaje directo al usuario'
+                [Locale.SpanishES]: 'Mensaje directo al usuario',
+                [Locale.SpanishLATAM]: 'Mensaje directo al usuario'
             })
             .addUserOption(option =>
                 option.setName("user")
                 .setNameLocalizations({
-                    [Locale.SpanishES]: "usuario"
+                    [Locale.SpanishES]: "usuario",
+                    [Locale.SpanishLATAM]: "usuario"
                 })
                     .setDescription("User to whom you want to send the message")
                     .setDescriptionLocalizations({
-                        [Locale.SpanishES]: 'Usuario al que deseas enviar el mensaje'
+                        [Locale.SpanishES]: 'Usuario al que deseas enviar el mensaje',
+                        [Locale.SpanishLATAM]: 'Usuario al que deseas enviar el mensaje'
                     })
                     .setRequired(true)
             )
             .addStringOption(option =>
                 option.setName("text")
                 .setNameLocalizations({
-                    [Locale.SpanishES]: "texto"
+                    [Locale.SpanishES]: "texto",
+                    [Locale.SpanishLATAM]: "texto"
                 })
                     .setDescription("Text you want to say")
                     .setDescriptionLocalizations({
-                        [Locale.SpanishES]: 'Texto que deseas que diga'
+                        [Locale.SpanishES]: 'Texto que deseas que diga',
+                        [Locale.SpanishLATAM]: 'Texto que deseas que diga'
                     })
                     .setRequired(true)
             )

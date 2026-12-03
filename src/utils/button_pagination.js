@@ -70,7 +70,7 @@ module.exports = async (interaction, pages, pagination_time= 30_000, delete_mess
                 case 'prev':
                     filter.resetTimer()
                     index = index > 0 ? --index : pages.length - 1
-                    await msg.edit({
+                    await interaction.editReply({
                         embeds: [
                             pages[index].setFooter({ text: `Página ${index + 1} / ${pages.length}` })
                         ],
@@ -81,7 +81,7 @@ module.exports = async (interaction, pages, pagination_time= 30_000, delete_mess
                 case 'next':
                     filter.resetTimer()
                     index = index + 1 < pages.length ? ++index : 0
-                    await msg.edit({
+                    await interaction.editReply({
                         embeds: [
                             pages[index].setFooter({ text: `Página ${index + 1} / ${pages.length}` })
                         ],
@@ -92,7 +92,7 @@ module.exports = async (interaction, pages, pagination_time= 30_000, delete_mess
                 case 'home':
                     filter.resetTimer()
                     index = 0
-                    await msg.edit({
+                    await interaction.editReply({
                         embeds: [
                             pages[index].setFooter({ text: `Página ${index + 1} / ${pages.length}` })
                         ],

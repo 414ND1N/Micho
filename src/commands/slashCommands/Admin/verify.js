@@ -9,21 +9,25 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("verify")
         .setNameLocalizations({
-            [Locale.SpanishES]: "verificar"
+            [Locale.SpanishES]: "verificar",
+            [Locale.SpanishLATAM]: "verificar"
         })
         .setDescription("Verification message")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: `Mensaje de verificación`
+            [Locale.SpanishES]: `Mensaje de verificación`,
+            [Locale.SpanishLATAM]: `Mensaje de verificación`
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addChannelOption(option =>
             option.setName('channel')
             .setNameLocalizations({
-                [Locale.SpanishES]: 'canal'
+                [Locale.SpanishES]: 'canal',
+                [Locale.SpanishLATAM]: 'canal'
             })
                 .setDescription("Channel where the verification message will be sent")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Canal donde se enviará el mensaje de verificación'
+                    [Locale.SpanishES]: 'Canal donde se enviará el mensaje de verificación',
+                    [Locale.SpanishLATAM]: 'Canal donde se enviará el mensaje de verificación'
                 })
                 .setRequired(true)
                 .addChannelTypes(ChannelType.GuildText)

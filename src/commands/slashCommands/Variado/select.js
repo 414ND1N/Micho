@@ -6,60 +6,72 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("choose")
         .setNameLocalizations({
-            [Locale.SpanishES]: "elegir"
+            [Locale.SpanishES]: "elegir",
+            [Locale.SpanishLATAM]: "elegir"
         })
         .setDescription("Choose a random value")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: 'Elige un valor aleatorio'
+            [Locale.SpanishES]: 'Elige un valor aleatorio',
+            [Locale.SpanishLATAM]: 'Elige un valor aleatorio'
         })
         .addSubcommand(subcommand =>
             subcommand.setName("options")
             .setNameLocalizations({
-                [Locale.SpanishES]: 'opciones'
+                [Locale.SpanishES]: 'opciones',
+                [Locale.SpanishLATAM]: 'opciones'
             })
                 .setDescription(`Choose between the given options`)
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: `Elige entre las opciones dadas`
+                    [Locale.SpanishES]: `Elige entre las opciones dadas`,
+                    [Locale.SpanishLATAM]: `Elige entre las opciones dadas`
                 })
                 .addStringOption(option =>
                 option.setName("choices")
                     .setNameLocalizations({
-                        [Locale.SpanishES]: "elecciones"
+                        [Locale.SpanishES]: "elecciones",
+                        [Locale.SpanishLATAM]: "elecciones"
                     })
                     .setDescription("Options to choose separated by comma (,)")
                     .setDescriptionLocalizations({
-                        [Locale.SpanishES]: 'Opciones a elegir separados por coma (,)'
+                        [Locale.SpanishES]: 'Opciones a elegir separados por coma (,)',
+                        [Locale.SpanishLATAM]: 'Opciones a elegir separados por coma (,)'
                     })
                 )
         )
         .addSubcommand(subcommand =>
             subcommand.setName("numbers")
             .setNameLocalizations({
-                [Locale.SpanishES]: 'numeros'
+                [Locale.SpanishES]: 'numeros',
+                [Locale.SpanishLATAM]: 'numeros'
             })
                 .setDescription("Choose a number between the given range")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Elige un número entre el rango dado'
+                    [Locale.SpanishES]: 'Elige un número entre el rango dado',
+                    [Locale.SpanishLATAM]: 'Elige un número entre el rango dado'
                 })
                 .addIntegerOption(option =>
                     option.setName('maximum')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: "maximo"
+                        [Locale.SpanishES]: "maximo",
+                        [Locale.SpanishLATAM]: "maximo"
                     })
                         .setDescription('Maximum number')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Número máximo'
+                            [Locale.SpanishES]: 'Número máximo',
+                            [Locale.SpanishLATAM]: 'Número máximo'
                         })
                         .setRequired(true)
                 )
                 .addIntegerOption(option =>
                     option.setName('minimum')
                     .setNameLocalizations({
-                        [Locale.SpanishES]: "minimo"
+                        [Locale.SpanishES]: "minimo",
+                        [Locale.SpanishLATAM]: "minimo"
                     })
                         .setDescription('Minimum number')
                         .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Número mínimo'
+                            [Locale.SpanishES]: 'Número mínimo',
+                            [Locale.SpanishLATAM]: 'Número mínimo'
                         })
                 )
         ),

@@ -10,20 +10,24 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("pokedex")
         .setNameLocalizations({
-            [Locale.SpanishES]: "pokedex"
+            [Locale.SpanishES]: "pokedex",
+            [Locale.SpanishLATAM]: "pokedex"
         })
         .setDescription("Show information from your favorite pokemon")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Mostrar información de la pokedéx de tu pokemón preferido"
+            [Locale.SpanishES]: "Mostrar información de la pokedéx de tu pokemón preferido",
+            [Locale.SpanishLATAM]: "Mostrar información de la pokedéx de tu pokemón preferido"
         })
         .addNumberOption(option =>
             option.setName("id")
                 .setNameLocalizations({
-                    [Locale.SpanishES]: "id"
+                    [Locale.SpanishES]: "id",
+                    [Locale.SpanishLATAM]: "id"
                 })
                 .setDescription('Pokemon you want to search 🔍')
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Pokemón que deseas buscar 🔍'
+                    [Locale.SpanishES]: 'Pokemón que deseas buscar 🔍',
+                    [Locale.SpanishLATAM]: 'Pokemón que deseas buscar 🔍'
                 })
                 .setRequired(true)
                 .setMinValue(1)

@@ -7,20 +7,24 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("eightball")
         .setNameLocalizations({
-            [Locale.SpanishES]: "bola8"
+            [Locale.SpanishES]: "bola8",
+            [Locale.SpanishLATAM]: "bola8"
         })
         .setDescription("8ball will give you the answer to your question")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Bola 8 te dará la respuesta a tu pregunta"
+            [Locale.SpanishES]: "Bola 8 te dará la respuesta a tu pregunta",
+            [Locale.SpanishLATAM]: "Bola 8 te dará la respuesta a tu pregunta"
         })
         .addStringOption(option =>
             option.setName("question")
             .setNameLocalizations({
-                [Locale.SpanishES]: "pregunta"
+                [Locale.SpanishES]: "pregunta",
+                [Locale.SpanishLATAM]: "pregunta"
             })
                 .setDescription("Question you want the ball to answer")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Pregunta que deseas que la bola te responda'
+                    [Locale.SpanishES]: 'Pregunta que deseas que la bola te responda',
+                    [Locale.SpanishLATAM]: 'Pregunta que deseas que la bola te responda'
                 })
                 .setRequired(true)
         ),

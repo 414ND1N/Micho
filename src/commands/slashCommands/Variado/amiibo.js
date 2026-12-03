@@ -9,20 +9,24 @@ module.exports = {
     CMD: new SlashCommandBuilder()
         .setName("amiibo")
         .setNameLocalizations({
-            [Locale.SpanishES]: "amiibo"
+            [Locale.SpanishES]: "amiibo",
+            [Locale.SpanishLATAM]: "amiibo"
         })
         .setDescription("Show amiibo information")
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: "Mostrar información de amiibos"
+            [Locale.SpanishES]: "Mostrar información de amiibos",
+            [Locale.SpanishLATAM]: "Mostrar información de amiibos"
         })
         .addStringOption(option =>
             option.setName("character")
             .setNameLocalizations({
-                [Locale.SpanishES]: "personaje"
+                [Locale.SpanishES]: "personaje",
+                [Locale.SpanishLATAM]: "personaje"
             })
                 .setDescription("Character to search for amiibos 🔍")
                 .setDescriptionLocalizations({
-                    [Locale.SpanishES]: 'Personaje a buscar amiibos 🔍'
+                    [Locale.SpanishES]: 'Personaje a buscar amiibos 🔍',
+                    [Locale.SpanishLATAM]: 'Personaje a buscar amiibos 🔍'
                 })
                 .setRequired(true)
         ),
