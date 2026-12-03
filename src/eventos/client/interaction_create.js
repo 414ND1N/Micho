@@ -2,44 +2,6 @@ const { Collection } = require('discord.js')
 const { Events } = require('discord.js')
 const Roles = require('@/schemas/roles')
 const { ErrorEmbed } = require('@/utils/predifined_components')
-// Buttons functions
-
-async function verify_role(interaction) {
-    // Buscar el rol en la bd con el guildID y el nombre
-    const ROL_DATA = await Roles.findOne({ guild_id: interaction.guild.id, key: 'verify' })
-    if (!ROL_DATA) {
-        return interaction.reply({
-            content: `❌ **No se ha encontrado el rol de Verficado en la base de datos**`,
-            ephemeral: true
-        })
-    }
-
-    // Buscar el rol en el servidor
-    const ROL_VERIFICADO = interaction.guild.roles.cache.get(ROL_DATA.rol_id)
-
-    if (!ROL_VERIFICADO) {
-        return interaction.reply({
-            embeds: [ErrorEmbed(`❌ **No se ha encontrado el rol de Verficado en el servidor**`)],
-            ephemeral: true
-        })
-    }
-
-    // Agregar el rol al usuario
-    interaction.member.roles.add(ROL_VERIFICADO)
-        .then(() => {
-            interaction.reply({
-                content: `✅ **Te has verificado correctamente!**`,
-                ephemeral: true
-            });
-        })
-        .catch(() => {
-            interaction.reply({
-                embeds: [ErrorEmbed(`❌ **No se ha podido agregar el rol de Verficado al usuario**`)],
-                ephemeral: true
-            });
-        })
-}
-
 
 module.exports = {
     name: Events.InteractionCreate,
@@ -137,7 +99,38 @@ module.exports = {
         } else if (interaction.isButton()) {
             switch (interaction.customId) {
                 case 'verify_role': { // Verificar usuario para darle el rol de verificado
-                    verify_role(interaction)
+                    const ROL_DATA = await Roles.findOne({ guild_id: interaction.guild.id, key: 'verify' })
+                    if (!ROL_DATA) {
+                        return interaction.reply({
+                            content: `❌ **No se ha encontrado el rol de Verficado en la base de datos**`,
+                            ephemeral: true
+                        })
+                    }
+
+                    // Buscar el rol en el servidor
+                    const ROL_VERIFICADO = interaction.guild.roles.cache.get(ROL_DATA.rol_id)
+
+                    if (!ROL_VERIFICADO) {
+                        return interaction.reply({
+                            embeds: [ErrorEmbed(`❌ **No se ha encontrado el rol de Verficado en el servidor**`)],
+                            ephemeral: true
+                        })
+                    }
+
+                    // Agregar el rol al usuario
+                    interaction.member.roles.add(ROL_VERIFICADO)
+                        .then(() => {
+                            interaction.reply({
+                                content: `✅ **Te has verificado correctamente!**`,
+                                ephemeral: true
+                            });
+                        })
+                        .catch(() => {
+                            interaction.reply({
+                                embeds: [ErrorEmbed(`❌ **No se ha podido agregar el rol de Verficado al usuario**`)],
+                                ephemeral: true
+                            });
+                        })
                     break;
                 }
             }

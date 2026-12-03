@@ -2,7 +2,7 @@ const { EmbedBuilder } = require('discord.js')
 const { COLOR_ERROR } = require('@/config')
 const { PEEPO_DOUBT } = require('@/images')
 
-module.exports.ErrorEmbed = async (error) => {
+module.exports.ErrorEmbed = (error) => {
     return (
         new EmbedBuilder()
             .setTitle(error ?? 'No se ha recibido respuesta')

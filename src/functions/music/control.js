@@ -48,7 +48,7 @@ module.exports = async (interaction, queue, voiceChannel) => {
                     .setStyle(ButtonStyle.Success)
             )
 
-        if (queue.tracks.size > 1 || queue.autoplay) {
+        if (queue.tracks.size > 1) {
             actionRows.addComponents(
                 new ButtonBuilder()
                 .setEmoji('⏭')
@@ -73,7 +73,6 @@ module.exports = async (interaction, queue, voiceChannel) => {
                     .addFields(
                         { name: `⏮ Anterior canción`, value: `Reanuda la reproducción de la música actual` },
                         { name: `⏯ Resumir - Pausar reproducción`, value: `Reanuda la reproducción de la música actual` },
-                        { name: `⏹ Detener reproducción`, value: `Detiene la reproducción de la música actual` },
                         { name: `🔀 Mezclar cola música`, value: `Mezcla la cola de reproducción` },
                         { name: `⏭ Siguiente canción`, value: `Reanuda la reproducción de la música actual` },
                     )
@@ -84,7 +83,7 @@ module.exports = async (interaction, queue, voiceChannel) => {
         })
         const filter = await menuEmbed.createMessageComponentCollector({
             ComponentType: ComponentType.Button,
-            time: 10000
+            time: 20_000
         })
 
         filter.on("collect", async (i) => {
@@ -151,10 +150,9 @@ module.exports = async (interaction, queue, voiceChannel) => {
                         })
                     }
 
-                    if ((!queue.autoplay && queue.tracks.size <= 1) || queue.tracks.size <= 1) { //Si no hay más canciones en la lista y no está activado el autoplay
+                    if (!queue.tracks.size <= 1) { //Si no hay más canciones en la lista y no está activado el autoplay
                         break
                     }
-
                     queue.node.skip()
 
                     break

@@ -178,7 +178,7 @@ module.exports = async (interaction, player, queue, voiceChannel, textChannel, s
                 try {
                     await player.play(interaction.member.voice.channel.id, selectedTrack, {
                         nodeOptions: {
-                            metadata: textChannel,
+                            metadata: { channel: textChannel},
                             volume: DEFAULT_VOLUME * 100,
                             maxSize: MAX_QUEUE_SIZE,
                             bufferingTimeout: 3000,
@@ -215,7 +215,11 @@ module.exports = async (interaction, player, queue, voiceChannel, textChannel, s
     filter.on('end', async (_, reason) => {
         if (hasSelectedTrack || reason === 'selected') {
             return await interaction.editReply({
-                embeds: [ErrorEmbed('Se ha agregado la canción a la cola de reproducción')],
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor(COLOR)
+                        .setDescription('Se ha agregado la canción a la cola de reproducción')
+                ],
                 components: [],
                 ephemeral: true
             })

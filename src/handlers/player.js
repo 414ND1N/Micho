@@ -6,6 +6,7 @@ const { YouTubeDlpExtractor } = require("discord-player-youtubedlp")
 const { DeezerExtractor } = require("discord-player-deezer")
 const { PEEPO_LEAVING, PEEPO_SIT } = require('@/images')
 const { COLOR } = require('@/config')
+const Channels = require('@/schemas/channels')
 
 module.exports = async (client, _) => {
 
@@ -40,7 +41,25 @@ module.exports = async (client, _) => {
                 .setThumbnail(track.thumbnail)
                 .setTimestamp()
 
-            queue.metadata.send({ embeds: [embed] })
+            const queueDataChannel = await Channels.findOne({
+                guild_id: queue.guild.id,
+                key: 'player_queue'
+            })
+
+            if (queueDataChannel){
+                const channel = await queue.guild.channels.fetch(queueDataChannel.channel_id)
+                if (channel?.isTextBased()) {
+                    return channel.send({ embeds: [embed] })
+                }
+            }
+
+            // No hay canal de cola configurado, enviar al canal de texto utilizado para el comando
+            const metadataChannel = queue.metadata?.channel ?? queue.metadata
+            if (metadataChannel?.isTextBased()) {
+                return metadataChannel.send({ embeds: [embed] })
+            }
+
+            throw new Error('No hay un canal de texto disponible para enviar el mensaje de reproducción')
         } catch (error) {
             console.error(`Error al enviar el mensaje de reproducción: ${error}`);
         }
@@ -54,7 +73,7 @@ module.exports = async (client, _) => {
                 .addFields({ name: `Saliendo del canal de voz ...`, value: `Hasta la próxima 😊` })
                 .setThumbnail(PEEPO_LEAVING)
 
-            queue.metadata.send({ embeds: [embed] })
+            queue.metadata.channel.send({ embeds: [embed] })
         } catch (error) {
             console.error(`Error al enviar mensaje de desconexión: ${error}`);
         }
@@ -67,7 +86,7 @@ module.exports = async (client, _) => {
                 .setColor(COLOR)
                 .setDescription('Agrega más música para\nseguir reproduciendo')
                 .setThumbnail(PEEPO_SIT)
-            queue.metadata.send({ embeds: [embed] })
+            queue.metadata.channel.send({ embeds: [embed] })
         } catch (error) {
             console.error(`Error al enviar mensaje de lista completada: ${error}`);
         }
@@ -81,7 +100,7 @@ module.exports = async (client, _) => {
                 .addFields({ name: `Canal de voz vacio`, value: `procedo a salirme lentamente ...` })
                 .setThumbnail(PEEPO_LEAVING)
 
-            queue.metadata.send({ embeds: [embed] })
+            queue.metadata.channel.send({ embeds: [embed] })
         } catch (error) {
             console.error(`Error al enviar mensaje de canal vacío: ${error}`);
         }
@@ -99,7 +118,7 @@ module.exports = async (client, _) => {
                 )
                 .setThumbnail(track.thumbnail)
 
-            queue.metadata.send({ embeds: [embed] })
+            queue.metadata.channel.send({ embeds: [embed] })
         } catch (error) {
             console.error(`Error al enviar mensaje de lista añadida: ${error}`);
         }

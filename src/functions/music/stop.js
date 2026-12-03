@@ -22,7 +22,7 @@ module.exports = async (interaction, queue, voiceChannel) => {
         }
 
         //Verificar mismo canal de voz
-        if (queue || queue.currentTrack) {
+        if (queue || queue?.currentTrack) {
             if (clientChannel != voiceChannel.id) {
                 return interaction.editReply({
                     embeds: [

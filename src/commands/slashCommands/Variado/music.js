@@ -100,20 +100,6 @@ module.exports = {
                 .setDescriptionLocalizations({
                     [Locale.SpanishES]: 'Lista la música que está en la cola de reproducción'
                 })
-                .addStringOption(option =>
-                    option.setName('type')
-                    .setNameLocalizations({
-                        [Locale.SpanishES]: 'tipo'
-                    })
-                        .setDescription('Type of queue to show')
-                        .setDescriptionLocalizations({
-                            [Locale.SpanishES]: 'Tipo de cola a mostrar'
-                        })
-                        .addChoices(
-                            { name: 'Actual', value: 'current' },
-                            { name: 'Historial', value: 'history' }
-                        )
-                )
         )
         .addSubcommand(subcommand =>
             subcommand.setName('volume')
@@ -234,8 +220,7 @@ module.exports = {
                     controlFunction(interaction, queue, userVoiceChannel)
                     break
                 case 'queue': //Subcommand
-                    const queueType = interaction.options.getString('type') ?? 'current'
-                    queueFunction(interaction, queue, userVoiceChannel, queueType)
+                    queueFunction(interaction, userVoiceChannel)
                     break
                 case 'volume': //Subcommand
                     const desiredVolume = interaction.options.getNumber('percentage') ?? 50

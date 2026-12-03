@@ -68,7 +68,7 @@ module.exports = async (interaction, player, queue, voiceChannel, textChannel, s
 
     await player.play(interaction.member.voice.channel.id, research, {
         nodeOptions: {
-            metadata: textChannel,
+            metadata: { channel: textChannel},
             volume: DEFAULT_VOLUME * 100,
             maxSize: MAX_QUEUE_SIZE,
             bufferingTimeout: 3000,
