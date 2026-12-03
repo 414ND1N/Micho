@@ -32,6 +32,7 @@
 - Mensajes privados a usuarios
 - Manejo bot
 - Comandos context menu
+- Sistema de música
 
 ## Ejecutar con Docker
 

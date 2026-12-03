@@ -5,8 +5,8 @@ module.exports = {
     STATUS: process.env.BOT_STATUS || "videogames",
     STATUS_TYPE: process.env.BOT_STATUS_TYPE || "Playing",
     LANGUAGE: bot_language = process.env.BOT_LANGUAGE || "ES",
-    RESPUESTA_DM: process.env.BOT_RESPONSE_DM || "Miau 🐱",
-    BOT_NAME: process.env.BOT_NAME || "Micho",
+    RESPUESTA_DM: process.env.BOT_RESPONSE_DM || "Hola",
+    BOT_NAME: process.env.BOT_NAME || "Discord bot",
 
     IDLE_TIMEOUT_MS: 5 * 60 * 1000, // 5 minutes
     MAX_QUEUE_SIZE: 100,
