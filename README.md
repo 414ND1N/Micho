@@ -69,3 +69,4 @@ Realizado con los comandos slash de `<registers | registros>`.
 
 * welcome: Canal de bienvenida para nuevos miembros.
 * suggestions: Canal para recibir sugerencias de los miembros.
+* player_queue: Canal para mostrar la cola de reproducción de música.
