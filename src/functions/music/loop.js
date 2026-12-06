@@ -3,11 +3,11 @@ const { QueueRepeatMode } = require('discord-player');
 const { COLOR, COLOR_ERROR } = require('@/config')
 const { ErrorEmbed } = require('@/utils/predifined_components')
 const { PEEPO_DISCO} = require('@/images')
+const { useQueue  } = require('discord-player')
 
-module.exports = async (interaction, queue, voiceChannel, loopType) => {
+module.exports = async (interaction, voiceChannel, loopType) => {
     try {
         
-
         let selectedLoopType = QueueRepeatMode.TRACK
         if (loopType === 'queue') {
             selectedLoopType = QueueRepeatMode.QUEUE
@@ -19,19 +19,20 @@ module.exports = async (interaction, queue, voiceChannel, loopType) => {
 
         //Canal de Voz Cliente
         const clientChannel = interaction.guild.members.me.voice.channel.id
-
+        
         //Verificar si existe un canal de voz
         if (!voiceChannel) {
             return interaction.editReply({
                 embeds: [
                     new EmbedBuilder()
-                        .setColor(COLOR_ERROR)
-                        .setDescription(`Tienes que estar en un canal de voz para ejecutar el comando`)
+                    .setColor(COLOR_ERROR)
+                    .setDescription(`Tienes que estar en un canal de voz para ejecutar el comando`)
                 ]
                 , ephemeral: true
             })
         }
-
+        
+        const queue = useQueue(interaction.guild.id)
         //Verificar mismo canal de voz
         if (!queue || !queue.currentTrack){
             return interaction.editReply({

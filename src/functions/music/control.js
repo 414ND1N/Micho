@@ -1,45 +1,51 @@
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } = require('discord.js')
 const { COLOR, COLOR_ERROR } = require('@/config')
-// const { useHistory } = require('discord-player')
+const { useQueue, useHistory  } = require('discord-player')
 const { ErrorEmbed } = require('@/utils/predifined_components')
 const { PEEPO_JUMPING } = require('@/images')
 
-module.exports = async (interaction, queue, voiceChannel) => {
+module.exports = async (interaction, voiceChannel) => {
     try {
 
         //Canal de Voz Cliente
         const clientChannel = interaction.guild.members.me.voice.channel.id
-
+        
         //Verificar si existe un canal de voz
         if (!voiceChannel) {
             return interaction.editReply({
                 embeds: [
                     new EmbedBuilder()
-                        .setColor(COLOR_ERROR)
+                    .setColor(COLOR_ERROR)
                         .setDescription(`Tienes que estar en un canal de voz para ejecutar el comando`)
-                ]
-                , ephemeral: true
-            })
-        }
-
-        //Verificar mismo canal de voz
-        if (clientChannel != voiceChannel.id) {
-            return interaction.editReply({
-                embeds: [
-                    new EmbedBuilder()
+                    ]
+                    , ephemeral: true
+                })
+            }
+            
+            //Verificar mismo canal de voz
+            if (clientChannel != voiceChannel.id) {
+                return interaction.editReply({
+                    embeds: [
+                        new EmbedBuilder()
                         .setColor(COLOR_ERROR)
                         .setDescription(`Tienes que estar en el mismo canal de voz que yo para ejecutar el comando`)
-                ]
-                , ephemeral: true
-            })
-        }
-
+                    ]
+                    , ephemeral: true
+                })
+            }
+            
+        const queue = useQueue(interaction.guild.id)
         // Creacion de filtro
         const actionRows = new ActionRowBuilder()
             .addComponents(
                 new ButtonBuilder()
                     .setEmoji('🔀')
                     .setCustomId('shuffle')
+                    .setStyle(ButtonStyle.Primary)
+                ,
+                new ButtonBuilder()
+                    .setEmoji('⏮')
+                    .setCustomId('back')
                     .setStyle(ButtonStyle.Success)
                 ,
                 new ButtonBuilder()
@@ -53,15 +59,15 @@ module.exports = async (interaction, queue, voiceChannel) => {
                 new ButtonBuilder()
                 .setEmoji('⏭')
                 .setCustomId('next')
-                .setStyle(ButtonStyle.Primary)
+                .setStyle(ButtonStyle.Success)
             )
         }
 
         actionRows.addComponents(
             new ButtonBuilder()
-                .setEmoji('🚪')
+                .setEmoji('❌')
                 .setCustomId('exit')
-                .setStyle(ButtonStyle.Danger)
+                .setStyle(ButtonStyle.Primary)
         )
 
         const menuEmbed = await interaction.editReply({
@@ -98,6 +104,24 @@ module.exports = async (interaction, queue, voiceChannel) => {
             await i.deferUpdate()
 
             switch (i.customId) {
+                case 'back':
+                    filter.resetTimer()
+                    const history = useHistory(interaction.guild.id)
+
+                    if (!history || !history.queue.tracks.size) {
+                        return interaction.editReply({
+                            embeds: [
+                                new EmbedBuilder()
+                                    .setColor(COLOR_ERROR)
+                                    .setDescription(`No hay canciones anteriores en la cola de reproducción`)
+                            ]
+                            , ephemeral: true
+                        })
+                    }
+
+                    await history.previous()
+                    break
+
                 case 'shuffle':
                     filter.resetTimer()
                     // Cancion en cola
@@ -139,22 +163,17 @@ module.exports = async (interaction, queue, voiceChannel) => {
 
                     filter.resetTimer()
                     // Cancion en cola
-                    if (!queue || !queue.currentTrack) {
+                    if (queue.tracks.size < 1) {
                         return interaction.editReply({
                             embeds: [
                                 new EmbedBuilder()
                                     .setColor(COLOR_ERROR)
-                                    .setDescription(`No hay ninguna canción en reproducción para mezclar la cola`)
-                            ]
-                            , ephemeral: true
+                                    .setDescription('No hay canciones en la cola de reproducción')
+                            ], ephemeral: true
                         })
                     }
 
-                    if (!queue.tracks.size <= 1) { //Si no hay más canciones en la lista y no está activado el autoplay
-                        break
-                    }
                     queue.node.skip()
-
                     break
 
                 case 'exit':

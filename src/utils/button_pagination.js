@@ -30,8 +30,8 @@ module.exports = async (interaction, pages, pagination_time= 30_000, delete_mess
 
         const exit = new ButtonBuilder()
             .setCustomId('exit')
-            .setStyle(ButtonStyle.Danger)
-            .setEmoji('🚪')
+            .setStyle(ButtonStyle.Primary)
+            .setEmoji('❌')
         
         const row = new ActionRowBuilder()
 

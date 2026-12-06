@@ -68,8 +68,8 @@ module.exports = async (interaction, voiceChannel) => {
             if (tracks.length) {
                 embed.addFields(
                     tracks.map((track, index) => ({
-                        name: `${start + index + 1}:`,
-                        value: `**[${track.title}](${track.url})** ~ ${track.requestedBy.toString()}`
+                        name: `${start + index + 1} (${track.requestedBy.toString()}) :`,
+                        value: `**[${track.title}](${track.url})**`
                     }))
                 )
             }

@@ -2,11 +2,11 @@ const { IDLE_TIMEOUT_MS, MAX_QUEUE_SIZE, DEFAULT_VOLUME, MAX_TRACK_DURATION } = 
 const { convertDurationToSeconds } = require('@/utils/music_utils')
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } = require('discord.js')
 const { COLOR, COLOR_ERROR } = require('@/config')
-const { QueryType } = require('discord-player')
+const { QueryType, useQueue } = require('discord-player')
 const { ErrorEmbed } = require('@/utils/predifined_components')
-const { PEEPO_SIT, PEEPO_SUSPICIOUS } = require('@/images')
+const { PEEPO_SIT} = require('@/images')
 
-module.exports = async (interaction, player, queue, voiceChannel, textChannel, song, source) => {
+module.exports = async (interaction, player, voiceChannel, textChannel, song, source) => {
 
     let selectedSearchEngine = QueryType.AUTO_SEARCH
     if (source === 'deezer') {
@@ -16,6 +16,8 @@ module.exports = async (interaction, player, queue, voiceChannel, textChannel, s
     } else if (source === 'youtube') {
         selectedSearchEngine = QueryType.YOUTUBE_SEARCH
     }
+
+    const queue = useQueue(interaction.guild.id)
 
     if (queue && queue.isPlaying()) {
         let interaccionuser = interaction.member.voice.channel.id;
@@ -64,7 +66,7 @@ module.exports = async (interaction, player, queue, voiceChannel, textChannel, s
 
 
     if (research.playlist) {
-        if (research.tracks.length + (queue?.size ?? 0) > MAX_QUEUE_SIZE) {
+        if (research.tracks.length + (queue?.size ?? 0) > parseInt(MAX_QUEUE_SIZE)) {
             return interaction.editReply({
                 embeds: [ErrorEmbed(`No se pueden agregar más canciones a la cola. El límite máximo es de ${MAX_QUEUE_SIZE} canciones.`)],
             });
@@ -180,7 +182,7 @@ module.exports = async (interaction, player, queue, voiceChannel, textChannel, s
                         nodeOptions: {
                             metadata: { channel: textChannel},
                             volume: DEFAULT_VOLUME * 100,
-                            maxSize: MAX_QUEUE_SIZE,
+                            maxSize: parseInt(MAX_QUEUE_SIZE),
                             bufferingTimeout: 3000,
                             leaveOnStop: false,
                             leaveOnStopCooldown: 60 * 1000, // 60 segundos
@@ -223,7 +225,8 @@ module.exports = async (interaction, player, queue, voiceChannel, textChannel, s
                 components: [],
                 ephemeral: true
             })
-        } 
+        }
+        if (reason === 'error') return
         interaction.deleteReply().catch(() => null)
     })
 

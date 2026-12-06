@@ -1,11 +1,14 @@
 const { IDLE_TIMEOUT_MS, MAX_QUEUE_SIZE, DEFAULT_VOLUME, MAX_TRACK_DURATION } = require('@/config')
 const { convertDurationToSeconds } = require('@/utils/music_utils')
 const { EmbedBuilder } = require('discord.js')
-const { COLOR, COLOR_ERROR } = require('@/config')
+const { COLOR } = require('@/config')
 const { ErrorEmbed } = require('@/utils/predifined_components')
 const { PEEPO_SURPRISE } = require('@/images')
+const { useQueue  } = require('discord-player')
 
-module.exports = async (interaction, player, queue, voiceChannel, textChannel, song) => {
+module.exports = async (interaction, player, voiceChannel, textChannel, song) => {
+
+    const queue = useQueue(interaction.guild.id)
 
     if (queue && queue.isPlaying()) {
         let interaccionuser = interaction.member.voice.channel.id;

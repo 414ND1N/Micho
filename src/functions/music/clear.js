@@ -2,12 +2,14 @@ const { EmbedBuilder } = require('discord.js')
 const { COLOR, COLOR_ERROR } = require('@/config')
 const { ErrorEmbed } = require('@/utils/predifined_components')
 const { PEEPO_LEAVING } = require('@/images')
+const { useQueue  } = require('discord-player')
 
-module.exports = async (interaction, queue, voiceChannel) => {
+module.exports = async (interaction, voiceChannel) => {
     try {
 
         //Canal de Voz Cliente
         const clientChannel = interaction.guild.members.me.voice.channel.id
+        const queue = useQueue(interaction.guild.id)
 
         //Verificar si existe un canal de voz
         if (!voiceChannel) {

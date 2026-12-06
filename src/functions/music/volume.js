@@ -2,8 +2,9 @@ const { EmbedBuilder } = require('discord.js')
 const { COLOR, COLOR_ERROR } = require('@/config')
 const { ErrorEmbed } = require('@/utils/predifined_components')
 const { PEEPO_SPEAKER } = require('@/images')
+const { useQueue  } = require('discord-player')
 
-module.exports = async (interaction, queue, voiceChannel, desiredVolume) => {
+module.exports = async (interaction, voiceChannel, desiredVolume) => {
     try {
 
         //Canal de Voz Cliente
@@ -21,6 +22,7 @@ module.exports = async (interaction, queue, voiceChannel, desiredVolume) => {
             })
         }
 
+        const queue = useQueue(interaction.guild.id)
         //Verificar que haya una canción en reproducción
         if (!queue || !queue.currentTrack) {
             return interaction.editReply({
