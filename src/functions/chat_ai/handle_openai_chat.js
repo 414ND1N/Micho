@@ -1,75 +1,112 @@
+const { ChannelType } = require('discord.js')
+const OpenAI = require('openai')
 const Channels = require('@/schemas/channels')
-const OpenAI = require('openai');
+const AIUsage = require('@/schemas/ai_usage')
 
-module.exports = async (message, api_key, behavior) => {
-    if (message.author.bot) return //Si el mensaje es de un bot no hacer nada
+const PROVIDERS = {
+    openai: {
+        model: 'gpt-4o-mini'
+    },
+    deepseek: {
+        baseURL: 'https://api.deepseek.com',
+        model: 'deepseek-chat'
+    }
+}
 
-    // Verificar que el mensaje no empiece con el prefijo
-    if (message.content.startsWith("!!")) return
+const parseDailyLimit = (value, envName, defaultLimit) => {
+    if (value === undefined || value.trim() === '') return defaultLimit
 
-    //Chat con DeepSeek
-
-    // Buscar el canal en la bd con el guildID y el nombre
-    const CHANNEL_DATA = await Channels.findOne({ guild_id: message.guild.id, channel_id: message.channel.id , key: "ai_chat" })
-
-    if (!CHANNEL_DATA) return
-
-    // Verificar que el canal sea el correcto
-    if (CHANNEL_DATA.channel_id !== message.channel.id){
-        // Regresar mensaje de error
-        return message.reply("Este canal no es para chatear conmigo 🙀")
+    const limit = Number(value)
+    if (!Number.isSafeInteger(limit) || limit < 1) {
+        throw new Error(`${envName} debe ser un entero positivo.`)
     }
 
-    const openai = new OpenAI({
-        baseURL: 'https://api.deepseek.com',
-        apiKey: api_key,
-    });
+    return limit
+}
 
-    let conversationLog = [{
-        role: 'system', content: behavior
-    }];
+module.exports = async (message, {
+    apiKey,
+    behavior,
+    provider = 'openai',
+    model,
+    ignorePrefix = '!!',
+    dailyLimits = {}
+}) => {
+    if (message.author.bot) return
+    if (ignorePrefix && message.content.startsWith(ignorePrefix)) return
 
-    //Añadir mensajes anteriores
-    let prevMessages = await message.channel.messages.fetch({ limit: 6 });
-    prevMessages.reverse();
+    const inGuild = message.inGuild()
+    if (inGuild) {
+        const channelData = await Channels.findOne({
+            guild_id: message.guildId,
+            channel_id: message.channel.id,
+            key: 'ai_chat'
+        })
 
-    prevMessages.forEach((msgi) => {
-        if (message.content.startsWith("!!")) return; // Si el mensaje empieza con el prefijo de ignorar no hacer nada
-        if (message.author.bot) return; //Si el es bot no hacer nada
+        if (!channelData) return
+    } else if (message.channel.type !== ChannelType.DM) {
+        return
+    }
 
-        if (msgi.author.id !== message.client.user.id && message.author.bot) return; //Si el mensaje no es del mismo usuario o es bot no hacer nada
+    const selectedProvider = PROVIDERS[provider]
+    if (!selectedProvider) {
+        throw new Error(`Proveedor de IA no soportado: ${provider}`)
+    }
+    if (!apiKey || !behavior) {
+        throw new Error('Falta configurar la API key o el comportamiento del bot.')
+    }
 
-        if (msgi.author.id === message.client.user.id) { //Si el mensaje es del bot
-            conversationLog.push({
-                role: 'assistant',
-                content: msgi.content,
-                name: msgi.author.username.replace(/\s+/g, '_').replace(/[^\w\s]/gi, '')
-            })
-        }
-        if (msgi.author.id == message.author.id) {
-            conversationLog.push({
-                role: 'user',
-                content: msgi.content,
-                name: message.author.username
-                    .replace(/\s+/g, '_')
-                    .replace(/[^\w\s]/gi, ''),
-            })
-        }
-    });
+    const scope = inGuild ? 'guild' : 'dm'
+    const envName = scope === 'dm' ? 'AI_DM_DAILY_LIMIT' : 'AI_CHAT_DAILY_LIMIT'
+    const defaultLimit = scope === 'dm' ? 30 : 100
+    const limit = parseDailyLimit(dailyLimits[scope], envName, defaultLimit)
+    const usage = AIUsage.consumeDailyLimit(message.author.id, scope, limit)
 
-    await message.channel.sendTyping(); //Simular que el bot esta escribiendo
+    if (!usage.allowed) {
+        if (!usage.shouldNotify) return
 
-    //LLAMADA API
-    const result = await openai.chat.completions.create({
-        model: "deepseek-chat",
-        messages: conversationLog,
-        // max_tokens: 256, // limit token usage
+        const chatType = scope === 'dm' ? 'por DM' : 'en este canal'
+        return message.reply(
+            `Alcanzaste el límite diario de ${limit} mensajes de IA ${chatType}. Se restablece a medianoche UTC.`
+        )
+    }
+
+    const client = new OpenAI({
+        apiKey,
+        ...(selectedProvider.baseURL ? { baseURL: selectedProvider.baseURL } : {})
     })
-        .catch((error) => {
-            console.log(`OPENAI ERR:`.red);
-            console.error(error)
-            return message.reply("Lo siento, no puedo responder en este momento")
-        });
 
-    message.reply(result.choices[0].message.content)
+    const conversation = [{ role: 'system', content: behavior }]
+    const previousMessages = await message.channel.messages.fetch({ limit: 10 })
+
+    for (const previousMessage of [...previousMessages.values()].reverse()) {
+        if (!previousMessage.content.trim()) continue
+        if (ignorePrefix && previousMessage.content.startsWith(ignorePrefix)) continue
+
+        if (previousMessage.author.id === message.client.user.id) {
+            conversation.push({ role: 'assistant', content: previousMessage.content })
+        } else if (previousMessage.author.id === message.author.id) {
+            conversation.push({ role: 'user', content: previousMessage.content })
+        }
+    }
+
+    await message.channel.sendTyping()
+
+    let response
+    try {
+        response = await client.chat.completions.create({
+            model: model || selectedProvider.model,
+            messages: conversation
+        })
+    } catch (error) {
+        console.error(`Error de ${provider}:`, error.message)
+        return message.reply('Lo siento, no puedo responder en este momento')
+    }
+
+    const answer = response.choices[0]?.message?.content
+    if (!answer) {
+        throw new Error(`El proveedor ${provider} devolvió una respuesta vacía.`)
+    }
+
+    return message.reply(answer)
 }

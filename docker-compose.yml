@@ -12,6 +12,7 @@ services:
       BOT_RESPONSE_DM: ${BOT_RESPONSE_DM:-}
       BOT_NAME: ${BOT_NAME:-}
 
+      MUSIC_MAX_QUEUE_SIZE: ${MUSIC_MAX_QUEUE_SIZE:-}
       DEEZER_ARL: ${DEEZER_ARL:-}
       DEEZER_DECRYPTION_KEY: ${DEEZER_DECRYPTION_KEY:-}
 
@@ -19,8 +20,13 @@ services:
 
       TENOR_API_KEY: ${TENOR_API_KEY:-}
 
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_BOT_BEHAVIOR: ${OPENAI_BOT_BEHAVIOR:-}
+      AI_API_KEY: ${OPENAI_API_KEY:-}
+      AI_BOT_BEHAVIOR: ${OPENAI_BOT_BEHAVIOR:-}
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_IGNORE_PREFIX: "${AI_IGNORE_PREFIX:-!!}"
+      AI_DM_DAILY_LIMIT: ${AI_DM_DAILY_LIMIT:-30}
+      AI_CHAT_DAILY_LIMIT: ${AI_CHAT_DAILY_LIMIT:-100}
     volumes:
       - discord_bot_data:/app/data
       - type: bind

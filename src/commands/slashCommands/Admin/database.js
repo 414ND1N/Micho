@@ -2,22 +2,24 @@ const { Locale } = require('discord.js')
 const { SlashCommandBuilder, ChatInputCommandInteraction, PermissionFlagsBits, EmbedBuilder } = require('discord.js')
 const Channels = require('@/schemas/channels')
 const Roles = require('@/schemas/roles')
+const AIUsage = require('@/schemas/ai_usage')
+const buttonPagination = require('@/utils/button_pagination')
 const { ErrorEmbed } = require('@/utils/predifined_components')
 const { COLOR } = require('@/config')
 
 module.exports = {
     cooldown: 5,
     CMD: new SlashCommandBuilder()
-        .setName("registers")
+        .setName("database")
         .setNameLocalizations({
-            [Locale.SpanishES]: "registros",
-            [Locale.SpanishLATAM]: "registros"
+            [Locale.SpanishES]: "base_de_datos",
+            [Locale.SpanishLATAM]: "base_de_datos"
         })
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
-        .setDescription('Manage channel and role records in the database.')
+        .setDescription('Manage channel, role and AI usage records in the database.')
         .setDescriptionLocalizations({
-            [Locale.SpanishES]: 'Gestiona registros de canales y roles en la base de datos.',
-            [Locale.SpanishLATAM]: 'Gestiona registros de canales y roles en la base de datos.'
+            [Locale.SpanishES]: 'Gestiona registros de canales, roles y uso de IA en la base de datos.',
+            [Locale.SpanishLATAM]: 'Gestiona registros de canales, roles y uso de IA en la base de datos.'
         })
         // Subcomandos para CANALES
         .addSubcommand(subcommand =>
@@ -65,8 +67,8 @@ module.exports = {
             subcommand
                 .setName('update_channel')
                 .setNameLocalizations({
-                    [Locale.SpanishES]: 'actualizar_channel',
-                    [Locale.SpanishLATAM]: 'actualizar_channel'
+                    [Locale.SpanishES]: 'actualizar_canal',
+                    [Locale.SpanishLATAM]: 'actualizar_canal'
                 })
                 .setDescription('Update the key of a registered channel.')
                 .setDescriptionLocalizations({
@@ -290,6 +292,99 @@ module.exports = {
                             [Locale.SpanishES]: 'Llave del registro a eliminar.',
                             [Locale.SpanishLATAM]: 'Llave del registro a eliminar.'
                         })
+                        .setRequired(true)
+                )
+        )
+        .addSubcommand(subcommand =>
+            subcommand
+                .setName('list_ai_usage')
+                .setNameLocalizations({
+                    [Locale.SpanishES]: 'listar_uso_ia',
+                    [Locale.SpanishLATAM]: 'listar_uso_ia'
+                })
+                .setDescription('List daily AI usage records.')
+                .setDescriptionLocalizations({
+                    [Locale.SpanishES]: 'Muestra los registros diarios de uso de IA.',
+                    [Locale.SpanishLATAM]: 'Muestra los registros diarios de uso de IA.'
+                })
+                .addStringOption(option =>
+                    option
+                        .setName('scope')
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'tipo',
+                            [Locale.SpanishLATAM]: 'tipo'
+                        })
+                        .setDescription('Filter records by chat type.')
+                        .setDescriptionLocalizations({
+                            [Locale.SpanishES]: 'Filtra los registros por tipo de chat.',
+                            [Locale.SpanishLATAM]: 'Filtra los registros por tipo de chat.'
+                        })
+                        .addChoices(
+                            { name: 'DM', value: 'dm' },
+                            { name: 'Guild', value: 'guild' }
+                        )
+                )
+        )
+        .addSubcommand(subcommand =>
+            subcommand
+                .setName('update_ai_usage')
+                .setNameLocalizations({
+                    [Locale.SpanishES]: 'actualizar_uso_ia',
+                    [Locale.SpanishLATAM]: 'actualizar_uso_ia'
+                })
+                .setDescription('Set the daily AI usage count for a user.')
+                .setDescriptionLocalizations({
+                    [Locale.SpanishES]: 'Actualiza el contador diario de uso de IA de un usuario.',
+                    [Locale.SpanishLATAM]: 'Actualiza el contador diario de uso de IA de un usuario.'
+                })
+                .addStringOption(option =>
+                    option
+                        .setName('user_id')
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'id_usuario',
+                            [Locale.SpanishLATAM]: 'id_usuario'
+                        })
+                        .setDescription('Discord user ID of the record to update.')
+                        .setDescriptionLocalizations({
+                            [Locale.SpanishES]: 'ID de Discord del usuario del registro a actualizar.',
+                            [Locale.SpanishLATAM]: 'ID de Discord del usuario del registro a actualizar.'
+                        })
+                        .setMinLength(17)
+                        .setMaxLength(20)
+                        .setRequired(true)
+                )
+                .addStringOption(option =>
+                    option
+                        .setName('scope')
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'tipo',
+                            [Locale.SpanishLATAM]: 'tipo'
+                        })
+                        .setDescription('Chat type of the record to update.')
+                        .setDescriptionLocalizations({
+                            [Locale.SpanishES]: 'Tipo de chat del registro a actualizar.',
+                            [Locale.SpanishLATAM]: 'Tipo de chat del registro a actualizar.'
+                        })
+                        .addChoices(
+                            { name: 'DM', value: 'dm' },
+                            { name: 'Guild', value: 'guild' }
+                        )
+                        .setRequired(true)
+                )
+                .addIntegerOption(option =>
+                    option
+                        .setName('request_count')
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'contador',
+                            [Locale.SpanishLATAM]: 'contador'
+                        })
+                        .setDescription('New count for today; 0 resets the record.')
+                        .setDescriptionLocalizations({
+                            [Locale.SpanishES]: 'Nuevo contador de hoy; 0 reinicia el registro.',
+                            [Locale.SpanishLATAM]: 'Nuevo contador de hoy; 0 reinicia el registro.'
+                        })
+                        .setMinValue(0)
+                        .setMaxValue(2147483647)
                         .setRequired(true)
                 )
         )
@@ -576,6 +671,60 @@ module.exports = {
                     })
                 }
 
+                case 'list_ai_usage': {
+                    await interaction.deferReply({ ephemeral: true })
+
+                    const scope = interaction.options.getString('scope')
+                    const records = AIUsage.findAll(scope)
+                    if (records.length === 0) {
+                        return interaction.editReply({
+                            content: 'No hay registros de uso de IA para mostrar.'
+                        })
+                    }
+
+                    const entriesPerPage = 5
+                    const pages = []
+                    for (let index = 0; index < records.length; index += entriesPerPage) {
+                        const fields = records.slice(index, index + entriesPerPage).map(record => ({
+                            name: `<@${record.user_id}> · ${record.scope === 'dm' ? 'DM' : 'Servidor'}`,
+                            value: `Fecha UTC: \`${record.usage_date}\`\nSolicitudes: ${record.request_count}\nAviso de límite: ${record.limit_notified ? 'Sí' : 'No'}`
+                        }))
+
+                        pages.push(
+                            new EmbedBuilder()
+                                .setColor(COLOR)
+                                .setTitle('Registros de uso diario de IA')
+                                .setDescription(`Total de registros: ${records.length}`)
+                                .addFields(fields)
+                        )
+                    }
+
+                    return buttonPagination(interaction, pages, 60_000, false)
+                }
+
+                case 'update_ai_usage': {
+                    const userId = interaction.options.getString('user_id')
+                    const scope = interaction.options.getString('scope')
+                    const requestCount = interaction.options.getInteger('request_count')
+                    const result = AIUsage.setDailyUsage(userId, scope, requestCount)
+
+                    if (!result.updated) {
+                        return interaction.reply({
+                            content: '❌ No se encontró un registro con ese ID de usuario y tipo de chat.',
+                            ephemeral: true
+                        })
+                    }
+
+                    const confirmation = result.reset
+                        ? `✅ Se reinició el contador de IA de \`<@${userId}>\` para \`${scope}\`.`
+                        : `✅ Se actualizó el contador de IA de \`<@${userId}>\` para \`${scope}\` a \`${requestCount}\` solicitudes de hoy (UTC).`
+
+                    return interaction.reply({
+                        content: confirmation,
+                        ephemeral: true
+                    })
+                }
+
                 default:
                     return interaction.reply({
                         embeds: [ErrorEmbed('Subcomando no reconocido. Por favor, verifica la sintaxis del comando.')],
@@ -583,9 +732,13 @@ module.exports = {
             }
         } catch (error) {
             console.error(error)
-            return interaction.reply({
+            const errorReply = {
                 embeds: [ErrorEmbed('Ocurrió un error al procesar el comando. Por favor, inténtalo de nuevo más tarde.')],
-            })
+                ephemeral: true
+            }
+            return interaction.deferred || interaction.replied
+                ? interaction.editReply(errorReply)
+                : interaction.reply(errorReply)
         }
     }
 }
