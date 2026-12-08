@@ -685,9 +685,12 @@ module.exports = {
                     const entriesPerPage = 5
                     const pages = []
                     for (let index = 0; index < records.length; index += entriesPerPage) {
-                        const fields = records.slice(index, index + entriesPerPage).map(record => ({
-                            name: `<@${record.user_id}> · ${record.scope === 'dm' ? 'DM' : 'Servidor'}`,
-                            value: `Fecha UTC: \`${record.usage_date}\`\nSolicitudes: ${record.request_count}\nAviso de límite: ${record.limit_notified ? 'Sí' : 'No'}`
+                        const fields = await Promise.all(records.slice(index, index + entriesPerPage).map(async record => {
+                            const user = await interaction.client.users.fetch(record.user_id)
+                            return {
+                                name: `${user.globalName ?? user.username} · ${record.scope === 'dm' ? 'DM' : 'Servidor'}`,
+                                value: `Fecha UTC: \`${record.usage_date}\`\nSolicitudes: ${record.request_count}\nAviso de límite: ${record.limit_notified ? 'Sí' : 'No'}`
+                            }
                         }))
 
                         pages.push(
@@ -706,6 +709,7 @@ module.exports = {
                     const userId = interaction.options.getString('user_id')
                     const scope = interaction.options.getString('scope')
                     const requestCount = interaction.options.getInteger('request_count')
+                    const user = await interaction.client.users.fetch(userId)
                     const result = AIUsage.setDailyUsage(userId, scope, requestCount)
 
                     if (!result.updated) {
@@ -716,8 +720,8 @@ module.exports = {
                     }
 
                     const confirmation = result.reset
-                        ? `✅ Se reinició el contador de IA de \`<@${userId}>\` para \`${scope}\`.`
-                        : `✅ Se actualizó el contador de IA de \`<@${userId}>\` para \`${scope}\` a \`${requestCount}\` solicitudes de hoy (UTC).`
+                        ? `✅ Se reinició el contador de IA de \`${user.globalName ?? user.username}\` para \`${scope}\`.`
+                        : `✅ Se actualizó el contador de IA de \`${user.globalName ?? user.username}\` para \`${scope}\` a \`${requestCount}\` solicitudes de hoy (UTC).`
 
                     return interaction.reply({
                         content: confirmation,
