@@ -4,9 +4,9 @@ const { EmbedBuilder } = require('discord.js')
 const { COLOR } = require('@/config')
 const { ErrorEmbed } = require('@/utils/predifined_components')
 const { PEEPO_SURPRISE } = require('@/images')
-const { useQueue  } = require('discord-player')
+const { useQueue } = require('discord-player')
 
-module.exports = async (interaction, player, voiceChannel, textChannel, song) => {
+module.exports = async (interaction, player, voiceChannel, textChannel, song, silent = false) => {
 
     const queue = useQueue(interaction.guild.id)
 
@@ -63,7 +63,7 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song) =>
         research.tracks = filteredTracks
     }
 
-    if (research?.tracks?.length + (queue?.size ?? 0) > MAX_QUEUE_SIZE) {
+    if (research?.tracks?.length + (queue?.size ?? 0) > parseInt(MAX_QUEUE_SIZE)) {
         return interaction.editReply({
             embeds: [ErrorEmbed(`No se pueden agregar más canciones a la cola. El límite máximo es de ${MAX_QUEUE_SIZE} canciones.`)],
         });
@@ -71,9 +71,9 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song) =>
 
     await player.play(interaction.member.voice.channel.id, research, {
         nodeOptions: {
-            metadata: { channel: textChannel},
+            metadata: { channel: textChannel, silent: silent },
             volume: DEFAULT_VOLUME * 100,
-            maxSize: MAX_QUEUE_SIZE,
+            maxSize: parseInt(MAX_QUEUE_SIZE),
             bufferingTimeout: 3000,
             leaveOnStop: false,
             leaveOnStopCooldown: 60 * 1000, // 60 segundos
@@ -86,14 +86,30 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song) =>
 
     })
 
-    return interaction.editReply({
-        embeds: [
-            new EmbedBuilder()
-                .setTitle('Reproducción música')
-                .setThumbnail(PEEPO_SURPRISE)
-                .setColor(COLOR)
-                .setDescription(`Mira la lista en el canal ${textChannel}`)
-        ]
-        , ephemeral: true
-    })
+    if (research.playlist && filteredTracks.length > 0) {
+        if (silent) {
+            return interaction.editReply({
+                embeds: [
+                    new EmbedBuilder()
+                        .setTitle('Reproducción música')
+                        .setThumbnail(PEEPO_SURPRISE)
+                        .setColor(COLOR)
+                        .setDescription(`Reproduciendo \`${research.playlist.title}\` con ${filteredTracks.length} canciones`)
+                    ]
+                    , ephemeral: true
+                })
+            } else {
+                return interaction.editReply({
+                    embeds: [
+                        new EmbedBuilder()
+                        .setTitle('Reproducción música')
+                        .setThumbnail(PEEPO_SURPRISE)
+                        .setColor(COLOR)
+                        .setDescription(`Reproduciendo \`${research.playlist.title}\` con ${filteredTracks.length} canciones, mira el estado en ${textChannel}`)
+                ]
+                , ephemeral: true
+            })
+        }
+    }
+
 }

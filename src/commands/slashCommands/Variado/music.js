@@ -63,6 +63,18 @@ module.exports = {
                             [Locale.SpanishLATAM]: 'Reproduce la canción de manera instantánea'
                         })
                 )
+                .addBooleanOption(option =>
+                    option.setName('silent')
+                        .setNameLocalizations({
+                            [Locale.SpanishES]: 'silencioso',
+                            [Locale.SpanishLATAM]: 'silencioso'
+                        })
+                        .setDescription('Do not send the player start message to the channel')
+                        .setDescriptionLocalizations({
+                            [Locale.SpanishES]: 'No envía al canal el mensaje de inicio de reproducción',
+                            [Locale.SpanishLATAM]: 'No envía al canal el mensaje de inicio de reproducción'
+                        })
+                )
         )
         .addSubcommand(subcommand =>
             subcommand.setName('stop')
@@ -218,11 +230,12 @@ module.exports = {
                 case 'play': //Subcommand
                     const songPlay = interaction.options.getString('query')
                     const instantPlay = interaction.options.getBoolean('instant') ?? false
+                    const silent = interaction.options.getBoolean('silent') ?? false
                     if (instantPlay) {
-                        await quickPlayFunction(interaction, player, userVoiceChannel, channel, songPlay)
+                        await quickPlayFunction(interaction, player, userVoiceChannel, channel, songPlay, silent)
                         return
                     }
-                    await playFunction(interaction, player, userVoiceChannel, channel, songPlay)
+                    await playFunction(interaction, player, userVoiceChannel, channel, songPlay, undefined, silent)
                     break
                 case 'stop': //Subcommand
                     stopFunction(interaction, userVoiceChannel)

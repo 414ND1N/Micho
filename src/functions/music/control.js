@@ -1,6 +1,6 @@
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } = require('discord.js')
 const { COLOR, COLOR_ERROR } = require('@/config')
-const { useQueue, useHistory  } = require('discord-player')
+const { useQueue, useHistory } = require('discord-player')
 const { ErrorEmbed } = require('@/utils/predifined_components')
 const { PEEPO_JUMPING } = require('@/images')
 
@@ -9,32 +9,50 @@ module.exports = async (interaction, voiceChannel) => {
 
         //Canal de Voz Cliente
         const clientChannel = interaction.guild.members.me.voice.channel.id
-        
+
         //Verificar si existe un canal de voz
         if (!voiceChannel) {
             return interaction.editReply({
                 embeds: [
                     new EmbedBuilder()
-                    .setColor(COLOR_ERROR)
+                        .setColor(COLOR_ERROR)
                         .setDescription(`Tienes que estar en un canal de voz para ejecutar el comando`)
-                    ]
-                    , ephemeral: true
-                })
-            }
-            
-            //Verificar mismo canal de voz
-            if (clientChannel != voiceChannel.id) {
-                return interaction.editReply({
-                    embeds: [
-                        new EmbedBuilder()
+                ]
+                , ephemeral: true
+            })
+        }
+
+        //Verificar mismo canal de voz
+        if (clientChannel != voiceChannel.id) {
+            return interaction.editReply({
+                embeds: [
+                    new EmbedBuilder()
                         .setColor(COLOR_ERROR)
                         .setDescription(`Tienes que estar en el mismo canal de voz que yo para ejecutar el comando`)
-                    ]
-                    , ephemeral: true
-                })
-            }
-            
+                ]
+                , ephemeral: true
+            })
+        }
+
         const queue = useQueue(interaction.guild.id)
+        const buildControlEmbed = () => {
+            const currentTrack = queue.currentTrack
+
+            return new EmbedBuilder()
+                .setTitle('Control de reproducción')
+                .setColor(COLOR)
+                .setDescription(
+                    `Canción actual **[${currentTrack.cleanTitle}](${currentTrack.url})**`
+                )
+                .setThumbnail(currentTrack?.thumbnail ?? PEEPO_JUMPING)
+                .addFields(
+                    { name: `⏮ Anterior canción`, value: `Reanuda la reproducción de la música actual` },
+                    { name: `⏯ Resumir - Pausar reproducción`, value: `Reanuda la reproducción de la música actual` },
+                    { name: `🔀 Mezclar cola música`, value: `Mezcla la cola de reproducción` },
+                    { name: `⏭ Siguiente canción`, value: `Reanuda la reproducción de la música actual` },
+                )
+        }
+
         // Creacion de filtro
         const actionRows = new ActionRowBuilder()
             .addComponents(
@@ -57,9 +75,9 @@ module.exports = async (interaction, voiceChannel) => {
         if (queue.tracks.size > 1) {
             actionRows.addComponents(
                 new ButtonBuilder()
-                .setEmoji('⏭')
-                .setCustomId('next')
-                .setStyle(ButtonStyle.Success)
+                    .setEmoji('⏭')
+                    .setCustomId('next')
+                    .setStyle(ButtonStyle.Success)
             )
         }
 
@@ -71,18 +89,7 @@ module.exports = async (interaction, voiceChannel) => {
         )
 
         const menuEmbed = await interaction.editReply({
-            embeds: [
-                new EmbedBuilder()
-                    .setTitle(`Controla la canción en reproducción`)
-                    .setColor(COLOR)
-                    .setThumbnail(queue.currentTrack?.thumbnail ?? PEEPO_JUMPING)
-                    .addFields(
-                        { name: `⏮ Anterior canción`, value: `Reanuda la reproducción de la música actual` },
-                        { name: `⏯ Resumir - Pausar reproducción`, value: `Reanuda la reproducción de la música actual` },
-                        { name: `🔀 Mezclar cola música`, value: `Mezcla la cola de reproducción` },
-                        { name: `⏭ Siguiente canción`, value: `Reanuda la reproducción de la música actual` },
-                    )
-            ],
+            embeds: [buildControlEmbed()],
             components: [actionRows],
             ephemeral: true,
             fetchReply: true
@@ -120,6 +127,7 @@ module.exports = async (interaction, voiceChannel) => {
                     }
 
                     await history.previous()
+                    await i.editReply({ embeds: [buildControlEmbed()] })
                     break
 
                 case 'shuffle':
@@ -158,6 +166,7 @@ module.exports = async (interaction, voiceChannel) => {
                     } else {
                         queue.node.setPaused(true)
                     }
+                    
                     break
                 case 'next':
 
@@ -174,6 +183,9 @@ module.exports = async (interaction, voiceChannel) => {
                     }
 
                     queue.node.skip()
+                    // Esperar un momento para que la canción cambie antes de actualizar el embed
+                    await new Promise(resolve => setTimeout(resolve, 1_000))
+                    await i.editReply({ embeds: [buildControlEmbed()] })
                     break
 
                 case 'exit':
@@ -190,7 +202,7 @@ module.exports = async (interaction, voiceChannel) => {
     } catch (error) {
         console.log(`Error al mostrar el menú de control: ${error}`)
         return interaction.editReply({
-            embeds: [ ErrorEmbed('Ocurrió un error al mostrar el menú de control de la música')],
+            embeds: [ErrorEmbed('Ocurrió un error al mostrar el menú de control de la música')],
             components: [],
             ephemeral: true
         })

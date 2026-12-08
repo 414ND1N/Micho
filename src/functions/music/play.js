@@ -4,9 +4,9 @@ const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentTyp
 const { COLOR, COLOR_ERROR } = require('@/config')
 const { QueryType, useQueue } = require('discord-player')
 const { ErrorEmbed } = require('@/utils/predifined_components')
-const { PEEPO_SIT} = require('@/images')
+const { PEEPO_SIT, PEEPO_SURPRISE } = require('@/images')
 
-module.exports = async (interaction, player, voiceChannel, textChannel, song, source) => {
+module.exports = async (interaction, player, voiceChannel, textChannel, song, source, silent = false) => {
 
     let selectedSearchEngine = QueryType.AUTO_SEARCH
     if (source === 'deezer') {
@@ -129,7 +129,7 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song, so
     }
 
     let index = 0
-    let hasSelectedTrack = false
+    let selectedTrack = null
 
     const menuEmbed = await interaction.editReply({
         embeds: [buildTrackEmbed(choices[index], index, choices.length)],
@@ -158,7 +158,7 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song, so
                     embeds: [buildTrackEmbed(choices[index], index, choices.length)],
                     components: [buttonsRow]
                 }).catch((e) => { console.error(e) })
-                // research.tracks = choices[index]
+
                 return
             case 'next':
                 filter.resetTimer()
@@ -167,7 +167,7 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song, so
                     embeds: [buildTrackEmbed(choices[index], index, choices.length)],
                     components: [buttonsRow]
                 }).catch((e) => { console.error(e) })
-                // research.tracks = choices[index]
+
                 return
             case 'cancel':
                 await i.deferUpdate().catch(() => null)
@@ -175,12 +175,12 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song, so
                 return
             case 'select':
                 await i.deferUpdate().catch(() => null)
-                hasSelectedTrack = true
-                const selectedTrack = choices[index]
+                selectedTrack = choices[index]
                 try {
+
                     await player.play(interaction.member.voice.channel.id, selectedTrack, {
                         nodeOptions: {
-                            metadata: { channel: textChannel},
+                            metadata: { channel: textChannel, silent: silent },
                             volume: DEFAULT_VOLUME * 100,
                             maxSize: parseInt(MAX_QUEUE_SIZE),
                             bufferingTimeout: 3000,
@@ -194,8 +194,9 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song, so
                             smoothVolume: true // Habilitar el control de volumen suave
                         },
                     })
+
                 } catch (error) {
-                    hasSelectedTrack = false
+                    selectedTrack = null
                     filter.stop('error')
                     return interaction.editReply({
                         embeds: [
@@ -215,16 +216,43 @@ module.exports = async (interaction, player, voiceChannel, textChannel, song, so
     })
 
     filter.on('end', async (_, reason) => {
-        if (hasSelectedTrack || reason === 'selected') {
-            return await interaction.editReply({
-                embeds: [
-                    new EmbedBuilder()
-                        .setColor(COLOR)
-                        .setDescription('Se ha agregado la canción a la cola de reproducción')
-                ],
-                components: [],
-                ephemeral: true
-            })
+        if (selectedTrack || reason === 'selected') {
+            // return await interaction.editReply({
+            //     embeds: [
+            //         new EmbedBuilder()
+            //             .setColor(COLOR)
+            //             .setDescription('Se ha agregado la canción a la cola de reproducción')
+            //     ],
+            //     components: [],
+            //     ephemeral: true
+            // })
+            if (silent && selectedTrack) {
+                return interaction.editReply({
+                    embeds: [
+                        new EmbedBuilder()
+                            .setTitle('Reproducción música')
+                            .setThumbnail(PEEPO_SURPRISE)
+                            .setColor(COLOR)
+                            .setDescription(`Reproduciendo \`${selectedTrack.title}\` con ${filteredTracks.length} canciones`)
+                    ],
+                    components: [],
+                    ephemeral: true
+                })
+
+            } else {
+                return interaction.editReply({
+                    embeds: [
+                        new EmbedBuilder()
+                            .setTitle('Reproducción música')
+                            .setThumbnail(PEEPO_SURPRISE)
+                            .setColor(COLOR)
+                            .setDescription(`Reproduciendo \`${selectedTrack.title}\` con ${filteredTracks.length} canciones, mira el estado en ${textChannel}`)
+                    ],
+                    components: [],
+                    ephemeral: true
+                })
+            }
+
         }
         if (reason === 'error') return
         interaction.deleteReply().catch(() => null)

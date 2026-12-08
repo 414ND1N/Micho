@@ -32,6 +32,7 @@ module.exports = async (client, _) => {
 
     //eventos
     client.player.events.on("playerStart", async (queue, track) => {
+        if (queue.metadata?.silent) return
 
         try {
             const embed = new EmbedBuilder()
